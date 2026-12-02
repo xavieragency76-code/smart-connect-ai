@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Connect AI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101014;
+  color: white;
+  min-height: 100vh;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 440px;
+  margin: auto;
+  background: #1c1c23;
+  padding: 28px 22px;
+  border-radius: 22px;
+  border: 1px solid #34343d;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+  text-align: center;
+  font-size: 27px;
+  font-weight: bold;
+  color: #e8c477;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  background: #292932;
+  border: 1px solid #41414b;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.option:hover {
+  border-color: #e8c477;
+}
+
+.option.selected {
+  background: #413722;
+  border-color: #e8c477;
+}
+
+.review-box {
+  display: none;
+  margin-top: 22px;
+}
+
+.review-text {
+  background: #292932;
+  border: 1px solid #454550;
+  border-radius: 12px;
+  padding: 16px;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #eee;
+  margin-bottom: 12px;
+}
+
+.btn {
+  width: 100%;
+  border: none;
+  border-radius: 11px;
+  padding: 14px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 9px;
+}
+
+.copy-btn {
+  background: #e8c477;
+  color: #171717;
+}
+
+.google-btn {
+  background: #ffffff;
+  color: #222;
+}
+
+.social {
+  margin-top: 28px;
+  border-top: 1px solid #41414b;
+  padding-top: 22px;
+}
+
+.social-btn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #292932;
+  border: 1px solid #41414b;
+  color: white;
+  padding: 14px;
+  border-radius: 11px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin-top: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">SMART CONNECT AI</div>
+  <p class="subtitle">Your experience matters to us</p>
+
+  <h2>How was your experience?</h2>
+
+  <div class="options" id="options">
+
+    <button class="option" data-id="0">
+      ⭐ Excellent Service
+    </button>
+
+    <button class="option" data-id="1">
+      😊 Friendly Staff
+    </button>
+
+    <button class="option" data-id="2">
+      ✨ Great Quality
+    </button>
+
+    <button class="option" data-id="3">
+      🏡 Clean Environment
+    </button>
+
+    <button class="option" data-id="4">
+      ⚡ Quick Service
+    </button>
+
+    <button class="option" data-id="5">
+      💬 Room for Improvement
+    </button>
+
+  </div>
+
+  <div class="review-box" id="reviewBox">
+
+    <h2>Your Review Draft</h2>
+
+    <div class="review-text" id="reviewText"></div>
+
+    <p style="font-size:12px;color:#aaa;line-height:1.5">
+      Please check that this draft accurately describes your
+      own experience. You can edit it before posting.
+    </p>
+
+    <button class="btn copy-btn" onclick="copyReview()">
+      📋 Copy Review
+    </button>
+
+    <button class="btn google-btn" onclick="openGoogle()">
+      ⭐ Continue to Google Review
+    </button>
+
+  </div>
+
+  <div class="social">
+
+    <h2>Connect With Us</h2>
+
+    <a class="social-btn" id="instagramLink"
+       href="#" target="_blank" rel="noopener">
+       📸 Follow us on Instagram
+    </a>
+
+    <a class="social-btn" id="facebookLink"
+       href="#" target="_blank" rel="noopener">
+       👍 Follow us on Facebook
+    </a>
+
+  </div>
+
+  <div class="footer">
+    Powered by Smart Connect AI
+  </div>
+
+</div>
+
+<script>
+
+// BUSINESS LINKS
+// Replace these with the business owner's real links.
+
+const GOOGLE_REVIEW_URL = "YOUR_GOOGLE_REVIEW_LINK";
+const INSTAGRAM_URL = "YOUR_INSTAGRAM_LINK";
+const FACEBOOK_URL = "YOUR_FACEBOOK_LINK";
+
+// Different review drafts for each experience.
+// These are sample templates, not live AI-generated text.
+
+const reviews = [
+  "I had a wonderful experience. The service was excellent and everything went smoothly. Thank you for making my visit pleasant!",
+
+  "The staff was welcoming, polite and helpful during my visit. I appreciated the friendly service and had a pleasant experience.",
+
+  "I really appreciated the quality of the service. The experience was satisfying and I was happy with the overall result.",
+
+  "The environment was clean, comfortable and well maintained. It made my visit more pleasant and relaxing.",
+
+  "The service was smooth and efficient. I appreciated the quick assistance and the overall experience.",
+
+  "My experience had some positive aspects, but I feel there is room for improvement. I hope to see some changes in the future."
+];
+
+let currentReview = "";
+
+// SELECT EXPERIENCE
+
+const optionButtons = document.querySelectorAll(".option");
+
+optionButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const id = Number(button.dataset.id);
+
+    optionButtons.forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    currentReview = reviews[id];
+
+    document.getElementById("reviewText").textContent =
+      currentReview;
+
+    document.getElementById("reviewBox").style.display = "block";
+
+  });
+
+});
+
+// COPY REVIEW
+
+async function copyReview() {
+
+  if (!currentReview) return;
+
+  try {
+    await navigator.clipboard.writeText(currentReview);
+    alert("Review copied successfully!");
+  } catch (error) {
+    alert("Please select and copy the review manually.");
+  }
+
+}
+
+// OPEN GOOGLE
+
+function openGoogle() {
+
+  if (GOOGLE_REVIEW_URL === "YOUR_GOOGLE_REVIEW_LINK") {
+    alert("Please add the real Google Review link first.");
+    return;
+  }
+
+  window.open(GOOGLE_REVIEW_URL, "_blank");
+}
+
+// SOCIAL LINKS
+
+document.getElementById("instagramLink").href =
+  INSTAGRAM_URL === "YOUR_INSTAGRAM_LINK" ? "#" : INSTAGRAM_URL;
+
+document.getElementById("facebookLink").href =
+  FACEBOOK_URL === "YOUR_FACEBOOK_LINK" ? "#" : FACEBOOK_URL;
+
+</script>
+
+</body>
+</html>
