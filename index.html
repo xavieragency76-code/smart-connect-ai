@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEWAL SONS NX | Smart Review</title>
+
+<title>KEWAL SONS NX | Smart AI Review</title>
 
 <style>
 * {
@@ -153,6 +154,8 @@ h3 {
   margin-bottom: 13px;
 }
 
+/* MULTIPLE OPTIONS */
+
 .options {
   display: grid;
   gap: 10px;
@@ -186,6 +189,17 @@ h3 {
 
 .option-icon {
   font-size: 22px;
+}
+
+.checkmark {
+  margin-left: auto;
+  color: #e8c77e;
+  font-size: 18px;
+  display: none;
+}
+
+.option.selected .checkmark {
+  display: block;
 }
 
 /* REVIEW AREA */
@@ -244,6 +258,20 @@ textarea::placeholder {
   margin-top: 9px;
 }
 
+/* LANGUAGE SELECT */
+
+.language-select {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0 5px;
+  border: 1px solid #62527d;
+  border-radius: 11px;
+  background: #20233a;
+  color: #f5f0ff;
+  font-size: 13px;
+  outline-color: #d3ad67;
+}
+
 .btn {
   width: 100%;
   padding: 14px;
@@ -273,6 +301,22 @@ textarea::placeholder {
 
 .btn:active {
   transform: scale(.98);
+}
+
+/* SIDE BY SIDE BUTTONS */
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.action-buttons .btn {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 7px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* SOCIAL MEDIA */
@@ -341,6 +385,15 @@ textarea::placeholder {
   .content {
     padding: 20px 14px;
   }
+
+  .action-buttons {
+    gap: 7px;
+  }
+
+  .action-buttons .btn {
+    font-size: 10px;
+    padding: 12px 5px;
+  }
 }
 </style>
 </head>
@@ -356,6 +409,7 @@ textarea::placeholder {
 </header>
 
 <section class="fashion-section">
+
   <div class="fashion-icons">
     <span>👗</span>
     <span>🛍️</span>
@@ -370,6 +424,7 @@ textarea::placeholder {
   <div class="fashion-badge">
     ✦ YOUR STYLE, OUR PASSION ✦
   </div>
+
 </section>
 
 <main class="content">
@@ -383,36 +438,46 @@ textarea::placeholder {
 
   <h3>What did you experience today?</h3>
 
+  <p class="note" style="margin-bottom:12px">
+    Select multiple options that match your experience.
+  </p>
+
   <div class="options" id="options">
 
-    <button class="option" data-id="0">
+    <button class="option" data-id="0" type="button">
       <span class="option-icon">✨</span>
       Excellent Collection
+      <span class="checkmark">✓</span>
     </button>
 
-    <button class="option" data-id="1">
+    <button class="option" data-id="1" type="button">
       <span class="option-icon">👗</span>
       Clothing Quality
+      <span class="checkmark">✓</span>
     </button>
 
-    <button class="option" data-id="2">
+    <button class="option" data-id="2" type="button">
       <span class="option-icon">😊</span>
       Staff Behaviour
+      <span class="checkmark">✓</span>
     </button>
 
-    <button class="option" data-id="3">
+    <button class="option" data-id="3" type="button">
       <span class="option-icon">🛍️</span>
       Variety of Clothes
+      <span class="checkmark">✓</span>
     </button>
 
-    <button class="option" data-id="4">
+    <button class="option" data-id="4" type="button">
       <span class="option-icon">💰</span>
       Pricing & Value
+      <span class="checkmark">✓</span>
     </button>
 
-    <button class="option" data-id="5">
+    <button class="option" data-id="5" type="button">
       <span class="option-icon">💬</span>
       Suggestions for Improvement
+      <span class="checkmark">✓</span>
     </button>
 
   </div>
@@ -424,44 +489,68 @@ textarea::placeholder {
     <h3>Your Shopping Feedback</h3>
 
     <p class="note">
-      Choose a draft that matches your real experience.
-      You can edit it before sharing.
+      Select your preferred language and generate a new review draft.
     </p>
 
+    <label class="input-label" for="language">
+      Select Review Language
+    </label>
+
+    <select id="language" class="language-select">
+      <option value="hinglish">Hinglish (Hindi + English)</option>
+      <option value="english">English</option>
+    </select>
+
     <label class="input-label" for="customerInput">
-      Add your own details (optional)
+      Add Your Own Details (Optional)
     </label>
 
     <textarea
       id="customerInput"
-      placeholder="Add any personal detail you want to include..."
+      placeholder="Add your actual shopping experience..."
     ></textarea>
 
-    <button class="btn generate-btn" onclick="generateReview()">
-      ✨ Generate Another Review Draft
+    <button
+      class="btn generate-btn"
+      type="button"
+      onclick="generateReview()">
+      ✨ Generate New AI Review
     </button>
 
-    <h3 style="margin-top:20px">Your Review Draft</h3>
+    <h3 style="margin-top:20px">
+      Your Review Draft
+    </h3>
 
     <div
       class="review-text"
       id="reviewText"
       contenteditable="true"
       aria-label="Editable review draft"
-    >Select an experience to see a review draft.</div>
+    >Select your experience to generate a review.</div>
 
     <p class="note">
-      Please check that every statement is true for your visit.
-      Edit anything that does not match your experience.
+      Please check and edit the draft to match your real shopping experience.
     </p>
 
-    <button class="btn copy-btn" onclick="copyReview()">
-      📋 Copy Review
-    </button>
+    <!-- COPY AND CONTINUE SIDE BY SIDE -->
 
-    <button class="btn google-btn" onclick="openGoogle()">
-      ⭐ Continue to Google Review
-    </button>
+    <div class="action-buttons">
+
+      <button
+        class="btn copy-btn"
+        type="button"
+        onclick="copyReview()">
+        📋 Copy Review
+      </button>
+
+      <button
+        class="btn google-btn"
+        type="button"
+        onclick="openGoogle()">
+        ⭐ Continue to Google
+      </button>
+
+    </div>
 
   </section>
 
@@ -535,7 +624,7 @@ textarea::placeholder {
       Contact us on WhatsApp
     </a>
 
-    <!-- UPI PAYMENT BUTTON -->
+    <!-- UPI PAYMENT -->
 
     <a class="social-btn"
        href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
@@ -569,59 +658,7 @@ const GOOGLE_REVIEW_URL =
 "https://search.google.com/local/writereview?placeid=ChIJG-iqUPOEXjkR3PTfymbNM1g";
 
 
-// REVIEW DRAFTS
-
-const reviewDrafts = [
-
-  [
-    "I had a good shopping experience at KEWAL SONS NX. I liked the collection available in the store.",
-    "The collection at KEWAL SONS NX caught my attention. I found some styles that matched my preferences.",
-    "I visited KEWAL SONS NX and explored its clothing collection. It was a nice shopping experience for me.",
-    "I liked exploring the fashion collection at KEWAL SONS NX. There were styles worth checking out.",
-    "My visit to KEWAL SONS NX was pleasant. I enjoyed looking through the available collection."
-  ],
-
-  [
-    "I liked the clothing quality at KEWAL SONS NX. The products I checked matched what I was looking for.",
-    "I had a pleasant experience checking the clothes at KEWAL SONS NX. The quality was an important part of my choice.",
-    "I visited KEWAL SONS NX and liked the clothing options I explored.",
-    "The clothes I selected at KEWAL SONS NX suited my preferences. Overall, it was a good shopping experience.",
-    "I appreciated the quality of the clothing items I checked at KEWAL SONS NX."
-  ],
-
-  [
-    "My interaction with the staff at KEWAL SONS NX was pleasant. Thank you for the shopping experience.",
-    "I had a nice experience at KEWAL SONS NX. The staff interaction made my visit comfortable.",
-    "The staff at KEWAL SONS NX helped me during my shopping visit. I appreciate their assistance.",
-    "I enjoyed my visit to KEWAL SONS NX. The staff were helpful during my shopping experience.",
-    "Thank you to the team at KEWAL SONS NX for assisting me during my visit."
-  ],
-
-  [
-    "I enjoyed exploring the different clothing options at KEWAL SONS NX.",
-    "KEWAL SONS NX had clothing options that were interesting to explore. I had a nice visit.",
-    "I liked checking out the variety of clothes at KEWAL SONS NX.",
-    "My visit to KEWAL SONS NX was enjoyable. I found different styles to explore.",
-    "I appreciated having different clothing options to look through at KEWAL SONS NX."
-  ],
-
-  [
-    "The prices of the items I checked at KEWAL SONS NX suited my budget.",
-    "I found the pricing of my selected items reasonable for what I was looking for.",
-    "I had a good shopping experience at KEWAL SONS NX and was comfortable with the price of my purchase.",
-    "The items I explored at KEWAL SONS NX offered value that matched my expectations.",
-    "I liked the shopping experience and found options that suited my budget."
-  ],
-
-  [
-    "Thank you for the shopping experience at KEWAL SONS NX. I would like to see even more new styles in the collection.",
-    "My visit to KEWAL SONS NX was useful. More variety in some clothing categories would make the experience even better.",
-    "I appreciate the store's efforts. A few more options in different styles would be a welcome addition.",
-    "Thank you to the team at KEWAL SONS NX. I hope to see more new arrivals in the future.",
-    "I would love to see more options and styles during my next visit."
-  ]
-
-];
+// EXPERIENCE OPTIONS
 
 const experienceNames = [
   "Excellent Collection",
@@ -632,106 +669,188 @@ const experienceNames = [
   "Suggestions for Improvement"
 ];
 
-let selectedExperience = -1;
-let currentReview = "";
+
+// REVIEW INTRO OPTIONS
+
+const intros = {
+
+  english: [
+    "I recently visited KEWAL SONS NX.",
+    "My shopping experience at KEWAL SONS NX was",
+    "I explored KEWAL SONS NX and found the visit",
+    "Had a visit to KEWAL SONS NX and my experience was",
+    "I checked out KEWAL SONS NX during my shopping visit.",
+    "My visit to this fashion store was",
+    "I enjoyed exploring KEWAL SONS NX.",
+    "I recently checked out the collection at KEWAL SONS NX.",
+    "Shopping at KEWAL SONS NX was",
+    "I visited KEWAL SONS NX to explore its fashion collection."
+  ],
+
+  hinglish: [
+    "Recently maine KEWAL SONS NX visit kiya.",
+    "KEWAL SONS NX mein mera shopping experience",
+    "Maine KEWAL SONS NX ki collection explore ki.",
+    "Aaj KEWAL SONS NX visit karne ka experience",
+    "KEWAL SONS NX mein shopping ke dauran",
+    "Is fashion store par mera experience",
+    "Maine KEWAL SONS NX mein different styles dekhe.",
+    "KEWAL SONS NX ki visit mere liye",
+    "Shopping ke liye KEWAL SONS NX visit kiya.",
+    "Mujhe KEWAL SONS NX ki collection explore karne ka mauka mila."
+  ]
+
+};
 
 
-// SELECT EXPERIENCE
+// CATEGORY REVIEW SENTENCES
 
-const optionButtons = document.querySelectorAll(".option");
+const categoryReviews = {
 
-optionButtons.forEach(button => {
+  english: [
 
-  button.addEventListener("click", () => {
+    [
+      "The collection was interesting to explore.",
+      "I liked the fashion styles available.",
+      "There were some attractive clothing options.",
+      "The collection had styles worth checking out.",
+      "I found options that matched my preferences.",
+      "The available collection caught my attention.",
+      "I enjoyed looking through the different designs.",
+      "The styles available were worth exploring.",
+      "I appreciated the collection on display.",
+      "There were clothing choices for different preferences."
+    ],
 
-    const id = Number(button.dataset.id);
+    [
+      "The clothing quality matched my expectations.",
+      "I liked the quality of the items I checked.",
+      "The fabric and finishing were important in my selection.",
+      "The clothes I explored suited my preferences.",
+      "I appreciated the quality of the selected items.",
+      "The products I checked felt suitable for my needs.",
+      "I liked the overall quality of the clothing I explored.",
+      "The clothing options were worth checking out.",
+      "I was satisfied with the items I selected.",
+      "The quality was an important part of my shopping choice."
+    ],
 
-    optionButtons.forEach(item => {
-      item.classList.remove("selected");
-    });
+    [
+      "The staff interaction was pleasant.",
+      "The team helped me during my visit.",
+      "I appreciated the assistance from the staff.",
+      "The staff were available when I needed help.",
+      "My interaction with the team was comfortable.",
+      "The staff helped me explore the available options.",
+      "I appreciated their support during shopping.",
+      "The team assisted me with my queries.",
+      "The staff interaction added to my experience.",
+      "I had a helpful interaction with the store team."
+    ],
 
-    button.classList.add("selected");
+    [
+      "I enjoyed exploring the variety of clothes.",
+      "There were different styles to look through.",
+      "I found multiple clothing options to explore.",
+      "The available variety was interesting.",
+      "I liked checking the different clothing styles.",
+      "There were options for different preferences.",
+      "I appreciated the range of clothing choices.",
+      "The store had different styles worth exploring.",
+      "I enjoyed looking at the available designs.",
+      "The variety gave me different options to consider."
+    ],
 
-    selectedExperience = id;
+    [
+      "The prices suited my budget.",
+      "I found the pricing reasonable for my selection.",
+      "The price of the items I checked matched my expectations.",
+      "I was comfortable with the price of my selected items.",
+      "The available options suited my budget.",
+      "I appreciated having options at different prices.",
+      "The pricing was an important factor in my choice.",
+      "The items I explored offered value for my budget.",
+      "I found options within my preferred price range.",
+      "The pricing worked for the products I selected."
+    ],
 
-    document.getElementById("reviewBox").style.display = "block";
+    [
+      "I would love to see more new arrivals.",
+      "More styles in some categories would be welcome.",
+      "A wider range of designs could make the collection even better.",
+      "I hope to see more new styles in future visits.",
+      "Some additional clothing options would be useful.",
+      "More variety in certain categories would be appreciated.",
+      "I would like to explore more new arrivals next time.",
+      "There is room to add more styles to the collection.",
+      "A few more choices would make shopping even better.",
+      "I look forward to seeing future collection updates."
+    ]
 
-    document.getElementById("customerInput").value = "";
+  ],
 
-    generateReview();
+  hinglish: [
 
-    document.getElementById("reviewBox").scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
-    });
+    [
+      "Collection explore karna kaafi interesting tha.",
+      "Mujhe yahan ke fashion styles pasand aaye.",
+      "Clothing ke kaafi attractive options dekhne ko mile.",
+      "Collection mein explore karne layak styles the.",
+      "Mujhe apni preference ke according options mile.",
+      "Available collection ne mera attention attract kiya.",
+      "Different designs dekhna achha laga.",
+      "Yahan ke styles explore karne layak hain.",
+      "Maine collection ko enjoy karke explore kiya.",
+      "Different preferences ke liye clothing options available the."
+    ],
 
-  });
+    [
+      "Mujhe clothes ki quality achhi lagi.",
+      "Jo items maine check kiye unki quality pasand aayi.",
+      "Fabric aur finishing mere selection ke liye important the.",
+      "Maine jo clothes dekhe woh meri preference ke according the.",
+      "Selected items ki quality mujhe achhi lagi.",
+      "Products meri requirements ke according suitable lage.",
+      "Clothing ki overall quality mujhe pasand aayi.",
+      "Yahan ke clothing options explore karne layak hain.",
+      "Main apne selected items se satisfied tha.",
+      "Shopping ke time quality mere liye important factor thi."
+    ],
 
-});
+    [
+      "Staff ke saath interaction achha raha.",
+      "Shopping ke time staff ne meri help ki.",
+      "Staff ki assistance ke liye thank you.",
+      "Mujhe zarurat padne par staff se help mili.",
+      "Team ke saath interaction comfortable raha.",
+      "Staff ne available options explore karne mein help ki.",
+      "Shopping ke dauran unka support achha laga.",
+      "Team ne mere questions ka answer diya.",
+      "Staff ka behaviour mere experience ka achha part tha.",
+      "Store team ke saath helpful interaction raha."
+    ],
 
+    [
+      "Mujhe clothes ki variety explore karna achha laga.",
+      "Yahan different styles dekhne ko mile.",
+      "Clothing ke multiple options explore karne ko mile.",
+      "Available variety interesting lagi.",
+      "Different clothing styles check karna achha laga.",
+      "Different preferences ke liye options available the.",
+      "Clothing choices ki range mujhe achhi lagi.",
+      "Store mein explore karne ke liye different styles the.",
+      "Available designs dekhkar achha laga.",
+      "Variety ki wajah se mujhe different options mile."
+    ],
 
-// RANDOM REVIEW DRAFT
-
-function generateReview() {
-
-  if (selectedExperience < 0) {
-    alert("Please select an experience first.");
-    return;
-  }
-
-  const drafts = reviewDrafts[selectedExperience];
-
-  const randomIndex = Math.floor(Math.random() * drafts.length);
-
-  let review = drafts[randomIndex];
-
-  const customerInput =
-    document.getElementById("customerInput").value.trim();
-
-  if (customerInput.length > 0) {
-    review += " " + customerInput;
-  }
-
-  currentReview = review;
-
-  document.getElementById("reviewText").textContent = currentReview;
-
-}
-
-
-// COPY REVIEW
-
-async function copyReview() {
-
-  const text =
-    document.getElementById("reviewText").innerText.trim();
-
-  if (!text || text === "Select an experience to see a review draft.") {
-    alert("Please select an experience first.");
-    return;
-  }
-
-  try {
-
-    await navigator.clipboard.writeText(text);
-    alert("Review copied successfully!");
-
-  } catch(error) {
-
-    alert("Please select and copy the review manually.");
-
-  }
-
-}
-
-
-// GOOGLE REVIEW
-
-function openGoogle() {
-  window.open(GOOGLE_REVIEW_URL, "_blank");
-}
-
-</script>
-
-</body>
-</html>
+    [
+      "Prices mere budget ke according the.",
+      "Mujhe pricing reasonable lagi.",
+      "Jo items maine check kiye unki pricing meri expectations ke according thi.",
+      "Selected items ki price se main comfortable tha.",
+      "Available options mere budget mein the.",
+      "Different prices par options milna achha laga.",
+      "Pricing mere shopping decision ka important part thi.",
+      "Items mere budget ke according suitable lage.",
+      "Mujhe apni preferred price range mein options mile.",
+      "Selected products ki pricing mujhe
