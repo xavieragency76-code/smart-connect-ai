@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>KEWAL SONS NX | Smart Review</title>
 
 <style>
@@ -284,11 +283,6 @@ textarea::placeholder {
   background: linear-gradient(135deg, #f2d58e, #c69b51);
 }
 
-.copy-btn {
-  color: white;
-  background: linear-gradient(135deg, #654a8e, #41305f);
-}
-
 .google-btn {
   color: #172033;
   background: linear-gradient(135deg, #f2d58e, #c69b51);
@@ -448,7 +442,7 @@ textarea::placeholder {
     <h3>✨ AI Review Generator</h3>
 
     <p class="note">
-      Select your language and generate a fresh review draft.
+      Your review changes when you select an experience.
     </p>
 
     <label class="input-label" for="language">
@@ -470,27 +464,29 @@ textarea::placeholder {
     ></textarea>
 
     <button class="btn generate-btn" type="button" onclick="generateReview()">
-      ✨ Generate New AI Review
+      ✨ Generate Another Review
     </button>
 
-    <h3 style="margin-top:20px">Your AI Review</h3>
+    <h3 style="margin-top:20px">Your Review</h3>
 
     <div
       class="review-text"
       id="reviewText"
       contenteditable="true"
       aria-label="Editable review draft"
-    >Your review will appear here.</div>
+    >Select an experience to generate your review.</div>
 
     <p class="note">
-      Please edit the draft if needed. Share only details that match your real experience.
+      Please check and edit the review to match your real experience before posting.
     </p>
 
-    <!-- SINGLE COPY + CONTINUE BUTTON -->
+    <!-- ONE CLICK COPY + GOOGLE -->
 
     <button class="btn google-btn" type="button" onclick="copyAndOpenGoogle()">
       📋 Copy Review & Continue to Google ⭐
     </button>
+
+    <p class="note" id="copyStatus"></p>
 
   </section>
 
@@ -499,8 +495,6 @@ textarea::placeholder {
   <section class="social">
 
     <h2 class="social-title">Stay Connected With Us</h2>
-
-    <!-- INSTAGRAM -->
 
     <a class="social-btn"
        href="https://www.instagram.com/kewalsonsnx?utm_source=qr&bqrl=cjRwdDR6MGNqdGk4"
@@ -519,8 +513,6 @@ textarea::placeholder {
       Follow us on Instagram
     </a>
 
-    <!-- FACEBOOK -->
-
     <a class="social-btn"
        href="https://www.facebook.com/share/p/1DSJaCqA9u/"
        target="_blank"
@@ -536,8 +528,6 @@ textarea::placeholder {
 
       Follow us on Facebook
     </a>
-
-    <!-- WHATSAPP -->
 
     <a class="social-btn"
        href="https://wa.me/919825616091"
@@ -563,8 +553,6 @@ textarea::placeholder {
 
       Contact us on WhatsApp
     </a>
-
-    <!-- UPI PAYMENT BUTTON -->
 
     <a class="social-btn"
        href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
@@ -616,12 +604,7 @@ const reviewSentences = {
       "The fashion collection had interesting options.",
       "I found styles that matched my preferences.",
       "There were attractive designs to explore.",
-      "The available collection caught my attention.",
-      "I enjoyed checking out the latest styles.",
-      "The collection was interesting to look through.",
-      "I appreciated the clothing options available.",
-      "There were different styles worth exploring.",
-      "I liked the selection of fashion items."
+      "I enjoyed checking out the available styles."
     ],
 
     [
@@ -629,12 +612,7 @@ const reviewSentences = {
       "The quality matched my expectations.",
       "I appreciated the fabric and finishing.",
       "The clothes I explored suited my preferences.",
-      "The selected items were suitable for my needs.",
-      "I liked the overall quality of the clothes.",
-      "The clothing quality was an important part of my choice.",
-      "I was happy with the items I selected.",
-      "The products I checked were worth considering.",
-      "I appreciated the quality of the available clothing."
+      "I liked the overall quality of the clothes."
     ],
 
     [
@@ -642,12 +620,7 @@ const reviewSentences = {
       "The team helped me during my visit.",
       "I appreciated the staff's assistance.",
       "The staff were helpful with my queries.",
-      "My interaction with the team was comfortable.",
-      "The team assisted me while exploring the options.",
-      "I received help when I needed it.",
-      "The staff made my shopping visit comfortable.",
-      "I appreciated their support.",
-      "The store team was helpful during my visit."
+      "My interaction with the team was comfortable."
     ],
 
     [
@@ -655,25 +628,15 @@ const reviewSentences = {
       "There were different styles to look through.",
       "I found multiple clothing options.",
       "The available variety was interesting.",
-      "I liked checking the different clothing styles.",
-      "There were options for different preferences.",
-      "I appreciated the range of clothing choices.",
-      "The store had different designs to explore.",
-      "I enjoyed looking at the available styles.",
-      "The variety gave me different options to consider."
+      "I appreciated the range of clothing choices."
     ],
 
     [
       "The prices of the items I checked suited my budget.",
       "I found the pricing reasonable.",
       "The prices matched my expectations.",
-      "I was comfortable with the price of my selected items.",
-      "The available options suited my budget.",
       "I appreciated having different price options.",
-      "The pricing was suitable for my selection.",
-      "I found options within my preferred price range.",
-      "The items I explored offered value for my budget.",
-      "I was comfortable with my shopping choice."
+      "I found options within my preferred price range."
     ],
 
     [
@@ -681,11 +644,6 @@ const reviewSentences = {
       "More styles in some categories would be welcome.",
       "A wider range of designs could improve the collection.",
       "I hope to see more new styles in future visits.",
-      "Some additional clothing options would be useful.",
-      "More variety in certain categories would be appreciated.",
-      "I would like to explore more new arrivals next time.",
-      "A few more choices would make shopping even better.",
-      "I look forward to seeing future collection updates.",
       "Additional styles would be a nice improvement."
     ]
 
@@ -698,11 +656,6 @@ const reviewSentences = {
       "Yahan ke fashion collection mein interesting options the.",
       "Mujhe apni preference ke according styles mile.",
       "Different attractive designs dekhne ko mile.",
-      "Available collection ne mera attention attract kiya.",
-      "Latest styles explore karna achha laga.",
-      "Collection dekhne mein interesting thi.",
-      "Mujhe available clothing options pasand aaye.",
-      "Yahan different styles explore karne ko mile.",
       "Fashion items ka selection mujhe achha laga."
     ],
 
@@ -711,12 +664,7 @@ const reviewSentences = {
       "Quality meri expectations ke according thi.",
       "Fabric aur finishing mujhe pasand aayi.",
       "Jo clothes maine explore kiye woh meri preference ke according the.",
-      "Selected items meri requirements ke liye suitable the.",
-      "Clothes ki overall quality mujhe achhi lagi.",
-      "Quality mere shopping decision ka important part thi.",
-      "Main apne selected items se satisfied tha.",
-      "Jo products maine check kiye woh achhe lage.",
-      "Available clothing ki quality appreciate karne layak thi."
+      "Clothes ki overall quality mujhe achhi lagi."
     ],
 
     [
@@ -724,12 +672,7 @@ const reviewSentences = {
       "Visit ke time team ne meri help ki.",
       "Staff ki assistance achhi lagi.",
       "Staff ne mere questions ka answer diya.",
-      "Team ke saath interaction comfortable raha.",
-      "Options explore karne mein staff ne help ki.",
-      "Zarurat padne par mujhe help mili.",
-      "Staff ki wajah se shopping comfortable rahi.",
-      "Unke support ke liye thank you.",
-      "Store team ke saath helpful interaction raha."
+      "Team ke saath interaction comfortable raha."
     ],
 
     [
@@ -737,37 +680,22 @@ const reviewSentences = {
       "Yahan different styles dekhne ko mile.",
       "Clothing ke multiple options available the.",
       "Available variety interesting lagi.",
-      "Different clothing styles check karna achha laga.",
-      "Different preferences ke liye options the.",
-      "Clothing choices ki range mujhe achhi lagi.",
-      "Store mein different designs explore karne ko mile.",
-      "Available styles dekhkar achha laga.",
-      "Variety ki wajah se different options mile."
+      "Clothing choices ki range mujhe achhi lagi."
     ],
 
     [
       "Prices mere budget ke according the.",
       "Mujhe pricing reasonable lagi.",
       "Items ki pricing meri expectations ke according thi.",
-      "Selected items ki price se main comfortable tha.",
-      "Available options mere budget mein the.",
       "Different prices par options milna achha laga.",
-      "Pricing mere shopping decision ka important part thi.",
-      "Items mere budget ke according suitable lage.",
-      "Mujhe preferred price range mein options mile.",
-      "Selected products ki pricing mujhe suitable lagi."
+      "Mujhe preferred price range mein options mile."
     ],
 
     [
       "Future mein aur new arrivals dekhna pasand karunga.",
       "Kuch categories mein aur styles add ho to achha rahega.",
       "Collection mein aur designs add ho sakte hain.",
-      "Next visit mein aur new styles dekhne ki expectation hai.",
-      "Kuch additional clothing options useful rahenge.",
-      "Certain categories mein aur variety achhi rahegi.",
-      "Next time aur new arrivals explore karna chahunga.",
-      "Thode aur choices shopping experience ko better bana sakte hain.",
-      "Future collection updates dekhne ka wait rahega.",
+      "Next visit mein aur new styles dekhna chahunga.",
       "Additional styles ek achha improvement hoga."
     ]
 
@@ -776,36 +704,43 @@ const reviewSentences = {
 };
 
 
-// INTRO AND ENDING
+// INTRO SENTENCES
 
 const intros = {
-
   english: [
     "I recently visited KEWAL SONS NX.",
-    "My shopping experience at KEWAL SONS NX was",
-    "I explored KEWAL SONS NX and found the visit",
-    "I had a visit to KEWAL SONS NX.",
-    "During my shopping visit to KEWAL SONS NX,",
-    "I checked out KEWAL SONS NX recently.",
-    "My visit to this fashion store was",
-    "I enjoyed exploring KEWAL SONS NX.",
-    "I visited KEWAL SONS NX to explore its collection.",
-    "Shopping at KEWAL SONS NX was"
+    "My visit to KEWAL SONS NX was memorable.",
+    "I explored KEWAL SONS NX recently.",
+    "I visited KEWAL SONS NX for shopping.",
+    "I had a shopping visit to KEWAL SONS NX."
   ],
 
   hinglish: [
     "Recently maine KEWAL SONS NX visit kiya.",
-    "KEWAL SONS NX mein mera shopping experience",
     "Maine KEWAL SONS NX ki collection explore ki.",
-    "KEWAL SONS NX visit karne ka experience",
-    "Shopping ke dauran KEWAL SONS NX mein",
+    "KEWAL SONS NX visit karne ka experience achha raha.",
     "Maine recently KEWAL SONS NX check out kiya.",
-    "Is fashion store par mera experience",
-    "KEWAL SONS NX explore karna achha laga.",
-    "Maine yahan ki collection dekhne ke liye visit kiya.",
-    "KEWAL SONS NX mein shopping ka experience"
+    "Shopping ke liye maine KEWAL SONS NX visit kiya."
   ]
+};
 
+
+// ENDING SENTENCES
+
+const endings = {
+  english: [
+    "Thank you for the shopping experience!",
+    "I look forward to visiting again.",
+    "It was nice exploring the store.",
+    "Thank you to the store team."
+  ],
+
+  hinglish: [
+    "Shopping experience ke liye thank you!",
+    "Main dobara visit karna pasand karunga.",
+    "Store explore karke achha laga.",
+    "Store team ko thank you!"
+  ]
 };
 
 
@@ -816,7 +751,46 @@ function randomItem(array) {
 }
 
 
+// GENERATE REVIEW
+
+function generateReview() {
+
+  if (selectedExperiences.length === 0) {
+    document.getElementById("reviewText").innerText =
+      "Please select an experience first.";
+    return;
+  }
+
+  const language = document.getElementById("language").value;
+  const customerInput =
+    document.getElementById("customerInput").value.trim();
+
+  let sentences = [];
+
+  selectedExperiences.forEach(id => {
+    sentences.push(randomItem(reviewSentences[language][id]));
+  });
+
+  const intro = randomItem(intros[language]);
+  const ending = randomItem(endings[language]);
+
+  let review = intro + " " + sentences.join(" ");
+
+  if (customerInput) {
+    review += " " + customerInput;
+  }
+
+  review += " " + ending;
+
+  document.getElementById("reviewText").innerText = review;
+
+  document.getElementById("copyStatus").innerText = "";
+
+}
+
+
 // SELECT MULTIPLE OPTIONS
+// Every selection generates a new review
 
 optionButtons.forEach(button => {
 
@@ -826,7 +800,9 @@ optionButtons.forEach(button => {
 
     if (selectedExperiences.includes(id)) {
 
-      selectedExperiences = selectedExperiences.filter(item => item !== id);
+      selectedExperiences =
+        selectedExperiences.filter(item => item !== id);
+
       button.classList.remove("selected");
 
     } else {
@@ -836,4 +812,122 @@ optionButtons.forEach(button => {
 
     }
 
-    document.
+    const reviewBox = document.getElementById("reviewBox");
+
+    if (selectedExperiences.length > 0) {
+
+      reviewBox.style.display = "block";
+      generateReview();
+
+    } else {
+
+      reviewBox.style.display = "none";
+
+    }
+
+  });
+
+});
+
+
+// CHANGE LANGUAGE = NEW REVIEW
+
+document.getElementById("language").addEventListener("change", () => {
+  if (selectedExperiences.length > 0) {
+    generateReview();
+  }
+});
+
+
+// COPY FALLBACK
+
+function fallbackCopy(text) {
+
+  const temp = document.createElement("textarea");
+
+  temp.value = text;
+  temp.style.position = "fixed";
+  temp.style.left = "-9999px";
+
+  document.body.appendChild(temp);
+
+  temp.focus();
+  temp.select();
+
+  let copied = false;
+
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+
+  document.body.removeChild(temp);
+
+  return copied;
+}
+
+
+// ONE CLICK: COPY + OPEN GOOGLE IN SAME TAB
+
+async function copyAndOpenGoogle() {
+
+  const review =
+    document.getElementById("reviewText").innerText.trim();
+
+  const status =
+    document.getElementById("copyStatus");
+
+  if (
+    !review ||
+    review === "Select an experience to generate your review." ||
+    review === "Please select an experience first."
+  ) {
+    alert("Please select an experience and generate a review first.");
+    return;
+  }
+
+  status.innerText = "Copying your review...";
+
+  let copied = false;
+
+  // Try modern clipboard first
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    try {
+      await navigator.clipboard.writeText(review);
+      copied = true;
+    } catch (error) {
+      copied = false;
+    }
+
+  }
+
+  // Try fallback if clipboard API is unavailable
+
+  if (!copied) {
+    copied = fallbackCopy(review);
+  }
+
+  // Navigate to Google Review in the same tab
+
+  if (copied) {
+
+    status.innerText = "Review copied. Opening Google Review...";
+
+  } else {
+
+    status.innerText =
+      "Automatic copy was blocked. Please copy the review manually.";
+
+  }
+
+  window.location.assign(GOOGLE_REVIEW_URL);
+
+}
+
+</script>
+
+</body>
+</html>
