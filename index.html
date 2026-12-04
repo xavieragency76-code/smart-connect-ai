@@ -535,14 +535,13 @@ textarea::placeholder {
       Contact us on WhatsApp
     </a>
 
-    <!-- UPDATED UPI PAYMENT BUTTON -->
+    <!-- UPI PAYMENT BUTTON -->
 
     <a class="social-btn"
-       href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR"
-       onclick="openUPI(event)">
+       href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
 
       <svg viewBox="0 0 24 24">
-        <path fill="#35D49A"
+        <path fill="#26835E"
           d="M12 2L4 13h6l-1 9 11-13h-7z"/>
       </svg>
 
@@ -571,11 +570,8 @@ const GOOGLE_REVIEW_URL =
 
 
 // REVIEW DRAFTS
-// Customer should use only drafts that match their real experience.
 
 const reviewDrafts = [
-
-  // COLLECTION
 
   [
     "I had a good shopping experience at KEWAL SONS NX. I liked the collection available in the store.",
@@ -585,8 +581,6 @@ const reviewDrafts = [
     "My visit to KEWAL SONS NX was pleasant. I enjoyed looking through the available collection."
   ],
 
-  // CLOTHING QUALITY
-
   [
     "I liked the clothing quality at KEWAL SONS NX. The products I checked matched what I was looking for.",
     "I had a pleasant experience checking the clothes at KEWAL SONS NX. The quality was an important part of my choice.",
@@ -594,8 +588,6 @@ const reviewDrafts = [
     "The clothes I selected at KEWAL SONS NX suited my preferences. Overall, it was a good shopping experience.",
     "I appreciated the quality of the clothing items I checked at KEWAL SONS NX."
   ],
-
-  // STAFF BEHAVIOUR
 
   [
     "My interaction with the staff at KEWAL SONS NX was pleasant. Thank you for the shopping experience.",
@@ -605,8 +597,6 @@ const reviewDrafts = [
     "Thank you to the team at KEWAL SONS NX for assisting me during my visit."
   ],
 
-  // VARIETY
-
   [
     "I enjoyed exploring the different clothing options at KEWAL SONS NX.",
     "KEWAL SONS NX had clothing options that were interesting to explore. I had a nice visit.",
@@ -615,8 +605,6 @@ const reviewDrafts = [
     "I appreciated having different clothing options to look through at KEWAL SONS NX."
   ],
 
-  // PRICING
-
   [
     "The prices of the items I checked at KEWAL SONS NX suited my budget.",
     "I found the pricing of my selected items reasonable for what I was looking for.",
@@ -624,8 +612,6 @@ const reviewDrafts = [
     "The items I explored at KEWAL SONS NX offered value that matched my expectations.",
     "I liked the shopping experience and found options that suited my budget."
   ],
-
-  // SUGGESTIONS
 
   [
     "Thank you for the shopping experience at KEWAL SONS NX. I would like to see even more new styles in the collection.",
@@ -743,20 +729,6 @@ async function copyReview() {
 
 function openGoogle() {
   window.open(GOOGLE_REVIEW_URL, "_blank");
-}
-
-
-// UPDATED UPI PAYMENT FUNCTION
-
-function openUPI(event) {
-
-  event.preventDefault();
-
-  const upiLink =
-  "upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR";
-
-  window.location.href = upiLink;
-
 }
 
 </script>
