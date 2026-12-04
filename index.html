@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>KEWAL SONS NX | Fashion & Smart Review</title>
+<title>KEWAL SONS NX | Smart Review</title>
 
 <style>
 * {
@@ -14,14 +13,14 @@
 }
 
 body {
-  font-family: 'Arial', sans-serif;
+  font-family: Arial, sans-serif;
   min-height: 100vh;
   padding: 22px 13px;
-  color: #513638;
+  color: #f5f0ff;
   background:
-    radial-gradient(circle at 10% 10%, #ffffff 0%, transparent 35%),
-    radial-gradient(circle at 90% 80%, #e8cbb8 0%, transparent 35%),
-    linear-gradient(135deg, #fff9f0, #ead9ca, #f8e9df);
+    radial-gradient(circle at 10% 5%, #48316d 0%, transparent 35%),
+    radial-gradient(circle at 90% 90%, #173b58 0%, transparent 35%),
+    linear-gradient(135deg, #090d1b, #17152e, #101d30);
 }
 
 .container {
@@ -29,9 +28,9 @@ body {
   margin: auto;
   overflow: hidden;
   border-radius: 25px;
-  background: #fffaf5;
-  border: 1px solid #ddc5b1;
-  box-shadow: 0 18px 50px #593b3225;
+  background: #15182b;
+  border: 1px solid #51436d;
+  box-shadow: 0 20px 60px #0008;
 }
 
 /* HEADER */
@@ -40,27 +39,27 @@ body {
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: 32px 18px 27px;
-  color: #fff8ee;
-  background: linear-gradient(135deg, #753e47, #492b35);
+  padding: 34px 18px 29px;
+  color: #fff;
+  background: linear-gradient(135deg, #30204c, #111b35);
 }
 
 .hero::before {
   content: "✦  ✧  ✦  ✧  ✦";
   display: block;
-  color: #e8c493;
+  color: #e8c77e;
   letter-spacing: 8px;
   font-size: 15px;
-  margin-bottom: 15px;
+  margin-bottom: 17px;
 }
 
 .hero::after {
   content: "👗";
   position: absolute;
-  right: -10px;
-  bottom: -20px;
-  font-size: 110px;
-  opacity: .09;
+  right: -8px;
+  bottom: -25px;
+  font-size: 115px;
+  opacity: .10;
   transform: rotate(-15deg);
 }
 
@@ -73,7 +72,7 @@ body {
 }
 
 .shop-tag {
-  color: #edcfaa;
+  color: #e8c77e;
   font-size: 10px;
   letter-spacing: 4px;
   margin-top: 10px;
@@ -83,53 +82,51 @@ body {
   width: 65px;
   height: 2px;
   margin: 18px auto 0;
-  background: #e6c18c;
+  background: linear-gradient(90deg, transparent, #e8c77e, transparent);
 }
 
-/* FASHION BACKGROUND */
+/* FASHION SECTION */
 
 .fashion-section {
-  position: relative;
-  padding: 24px 12px;
+  padding: 25px 12px;
   text-align: center;
-  background:
-    linear-gradient(120deg, #f0dfce, #fff5e9, #ead4c1);
-  border-bottom: 1px solid #e3cbb8;
+  background: linear-gradient(135deg, #25213e, #182d42);
+  border-bottom: 1px solid #4d4567;
 }
 
 .fashion-icons {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 19px;
+  gap: 20px;
   font-size: 43px;
 }
 
 .fashion-icons span:nth-child(2) {
-  font-size: 53px;
+  font-size: 54px;
 }
 
 .fashion-caption {
-  margin-top: 13px;
-  color: #76504b;
+  margin-top: 14px;
+  color: #e9d9b4;
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 2px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 .fashion-badge {
   display: inline-block;
-  margin-top: 13px;
-  padding: 7px 15px;
-  border: 1px solid #c99e7a;
+  margin-top: 14px;
+  padding: 8px 16px;
+  border: 1px solid #c7a45d;
   border-radius: 30px;
-  color: #75464a;
+  color: #f1d28b;
   font-size: 10px;
   letter-spacing: 1px;
 }
 
-/* MAIN */
+/* CONTENT */
 
 .content {
   padding: 25px 19px;
@@ -137,22 +134,22 @@ body {
 
 .heading {
   text-align: center;
-  color: #693c43;
+  color: #f1d28b;
   font-size: 22px;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
 }
 
 .subheading {
   text-align: center;
-  color: #987d72;
+  color: #b5b2c9;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.7;
   margin-bottom: 25px;
 }
 
 h3 {
   font-size: 15px;
-  color: #70444a;
+  color: #e8c77e;
   margin-bottom: 13px;
 }
 
@@ -168,9 +165,9 @@ h3 {
   width: 100%;
   padding: 15px;
   border-radius: 13px;
-  border: 1px solid #e4cdbb;
-  background: #fffaf5;
-  color: #5e4140;
+  border: 1px solid #45415e;
+  background: #20233a;
+  color: #f5f0ff;
   font-size: 13px;
   text-align: left;
   cursor: pointer;
@@ -179,67 +176,71 @@ h3 {
 
 .option:hover,
 .option.selected {
-  background: #f1e2d7;
-  border-color: #a36a69;
+  background: #342b50;
+  border-color: #d3ad67;
 }
 
 .option.selected {
-  box-shadow: 0 0 0 1px #a36a69;
+  box-shadow: 0 0 0 1px #d3ad67;
 }
 
 .option-icon {
   font-size: 22px;
 }
 
-/* FEEDBACK */
+/* REVIEW AREA */
 
 .review-box {
   display: none;
   margin-top: 23px;
   padding-top: 20px;
-  border-top: 1px solid #e6d2c3;
+  border-top: 1px solid #45415e;
 }
 
 .input-label {
   display: block;
   margin: 14px 0 8px;
-  color: #70444a;
+  color: #e8c77e;
   font-size: 13px;
   font-weight: bold;
 }
 
 textarea {
   width: 100%;
-  min-height: 90px;
+  min-height: 85px;
   resize: vertical;
   padding: 13px;
   font-family: Arial, sans-serif;
   font-size: 13px;
   line-height: 1.6;
-  color: #493331;
-  background: #fffaf5;
-  border: 1px solid #dfc7b6;
+  color: #fff;
+  background: #20233a;
+  border: 1px solid #51496b;
   border-radius: 12px;
-  outline-color: #a36a69;
+  outline-color: #d3ad67;
+}
+
+textarea::placeholder {
+  color: #9995ad;
 }
 
 .review-text {
   padding: 15px;
   border-radius: 12px;
-  border: 1px solid #dfc7b6;
-  background: #fffaf5;
-  color: #493331;
+  border: 1px solid #62527d;
+  background: #20233a;
+  color: #f5f0ff;
   font-size: 13px;
   line-height: 1.8;
-  min-height: 90px;
+  min-height: 110px;
   margin-bottom: 10px;
   overflow-wrap: anywhere;
 }
 
 .note {
   font-size: 10px;
-  color: #92796e;
-  line-height: 1.6;
+  color: #aaa5bb;
+  line-height: 1.7;
   margin-top: 9px;
 }
 
@@ -252,21 +253,22 @@ textarea {
   font-size: 13px;
   font-weight: bold;
   cursor: pointer;
+  transition: .2s;
 }
 
 .generate-btn {
-  color: white;
-  background: linear-gradient(135deg, #75434a, #482b34);
+  color: #17152b;
+  background: linear-gradient(135deg, #f2d58e, #c69b51);
 }
 
 .copy-btn {
   color: white;
-  background: #704047;
+  background: linear-gradient(135deg, #654a8e, #41305f);
 }
 
 .google-btn {
-  color: #49302d;
-  background: linear-gradient(135deg, #edcfaa, #dfb887);
+  color: #172033;
+  background: linear-gradient(135deg, #f2d58e, #c69b51);
 }
 
 .btn:active {
@@ -278,12 +280,12 @@ textarea {
 .social {
   padding-top: 22px;
   margin-top: 27px;
-  border-top: 1px solid #e5d2c3;
+  border-top: 1px solid #45415e;
 }
 
 .social-title {
   text-align: center;
-  color: #693e43;
+  color: #f1d28b;
   font-size: 17px;
   margin-bottom: 14px;
 }
@@ -294,11 +296,11 @@ textarea {
   justify-content: center;
   gap: 11px;
   text-decoration: none;
-  color: #583a3b;
-  background: #fffaf5;
-  border: 1px solid #dfc9b9;
+  color: #f5f0ff;
+  background: #20233a;
+  border: 1px solid #51496b;
   border-radius: 11px;
-  padding: 13px;
+  padding: 14px;
   margin-top: 10px;
   font-size: 13px;
   font-weight: bold;
@@ -306,12 +308,14 @@ textarea {
 }
 
 .social-btn:hover {
-  background: #f1e0d3;
+  background: #302b4b;
+  border-color: #d3ad67;
 }
 
 .social-btn svg {
   width: 23px;
   height: 23px;
+  flex-shrink: 0;
 }
 
 /* FOOTER */
@@ -319,17 +323,15 @@ textarea {
 .footer {
   text-align: center;
   padding: 21px 15px;
-  color: #967c70;
-  background: #f8eee5;
+  color: #aaa5bb;
+  background: #101426;
   font-size: 10px;
   line-height: 1.8;
 }
 
 .footer strong {
-  color: #75434a;
+  color: #e8c77e;
 }
-
-/* MOBILE */
 
 @media(max-width:360px) {
   .shop-name {
@@ -347,25 +349,13 @@ textarea {
 
 <div class="container">
 
-<!-- HEADER -->
-
 <header class="hero">
-
   <div class="shop-name">KEWAL SONS NX</div>
-
-  <div class="shop-tag">
-    FAMILY FASHION STORE
-  </div>
-
+  <div class="shop-tag">FAMILY FASHION STORE</div>
   <div class="hero-line"></div>
-
 </header>
 
-
-<!-- FASHION DESIGN -->
-
 <section class="fashion-section">
-
   <div class="fashion-icons">
     <span>👗</span>
     <span>🛍️</span>
@@ -380,23 +370,16 @@ textarea {
   <div class="fashion-badge">
     ✦ YOUR STYLE, OUR PASSION ✦
   </div>
-
 </section>
-
-
-<!-- MAIN CONTENT -->
 
 <main class="content">
 
-  <h1 class="heading">
-    Thank You For Visiting!
-  </h1>
+  <h1 class="heading">Thank You For Visiting!</h1>
 
   <p class="subheading">
     Your shopping experience matters to us.<br>
     Share your honest feedback with us.
   </p>
-
 
   <h3>What did you experience today?</h3>
 
@@ -434,40 +417,42 @@ textarea {
 
   </div>
 
-
   <!-- REVIEW GENERATOR -->
 
   <section class="review-box" id="reviewBox">
 
     <h3>Your Shopping Feedback</h3>
 
+    <p class="note">
+      Choose a draft that matches your real experience.
+      You can edit it before sharing.
+    </p>
+
     <label class="input-label" for="customerInput">
-      Tell us about your actual experience
+      Add your own details (optional)
     </label>
 
     <textarea
       id="customerInput"
-      placeholder="Example: I liked the collection and the staff helped me find my outfit..."
+      placeholder="Add any personal detail you want to include..."
     ></textarea>
 
     <button class="btn generate-btn" onclick="generateReview()">
-      ✨ Generate Review Draft
+      ✨ Generate Another Review Draft
     </button>
 
-    <h3 style="margin-top:20px">
-      Your Review Draft
-    </h3>
+    <h3 style="margin-top:20px">Your Review Draft</h3>
 
     <div
       class="review-text"
       id="reviewText"
       contenteditable="true"
       aria-label="Editable review draft"
-    >Your review draft will appear here.</div>
+    >Select an experience to see a review draft.</div>
 
     <p class="note">
-      Please edit and verify that this draft accurately reflects
-      your real shopping experience before sharing it.
+      Please check that every statement is true for your visit.
+      Edit anything that does not match your experience.
     </p>
 
     <button class="btn copy-btn" onclick="copyReview()">
@@ -480,15 +465,11 @@ textarea {
 
   </section>
 
-
   <!-- SOCIAL MEDIA -->
 
   <section class="social">
 
-    <h2 class="social-title">
-      Stay Connected With Us
-    </h2>
-
+    <h2 class="social-title">Stay Connected With Us</h2>
 
     <!-- INSTAGRAM -->
 
@@ -499,19 +480,15 @@ textarea {
 
       <svg viewBox="0 0 24 24"
            fill="none"
-           stroke="#C13584"
+           stroke="#E1306C"
            stroke-width="2">
-
         <rect x="3" y="3" width="18" height="18" rx="5"/>
         <circle cx="12" cy="12" r="4"/>
-        <circle cx="18" cy="6" r="1" fill="#C13584"/>
-
+        <circle cx="18" cy="6" r="1" fill="#E1306C"/>
       </svg>
 
       Follow us on Instagram
-
     </a>
-
 
     <!-- FACEBOOK -->
 
@@ -521,19 +498,15 @@ textarea {
        rel="noopener">
 
       <svg viewBox="0 0 24 24">
-
         <path fill="#1877F2"
           d="M13.5 21v-8h2.8l.4-3h-3.2V8.1
           c0-.9.3-1.5 1.6-1.5h1.7V4
           c-.3 0-1.3-.1-2.5-.1
           -2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8z"/>
-
       </svg>
 
       Follow us on Facebook
-
     </a>
-
 
     <!-- WHATSAPP -->
 
@@ -543,7 +516,6 @@ textarea {
        rel="noopener">
 
       <svg viewBox="0 0 24 24">
-
         <path fill="#25D366"
           d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3
           A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1
@@ -558,105 +530,129 @@ textarea {
           c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7
           3.1.7.5-.1 1.5-.6 1.7-1.2
           .2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>
-
       </svg>
 
       Contact us on WhatsApp
-
     </a>
 
-
-    <!-- PAYMENT -->
+    <!-- UPDATED UPI PAYMENT BUTTON -->
 
     <a class="social-btn"
-       href="upi://pay?pa=9825616091@okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
+       href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR"
+       onclick="openUPI(event)">
 
       <svg viewBox="0 0 24 24">
-
-        <path fill="#26835E"
+        <path fill="#35D49A"
           d="M12 2L4 13h6l-1 9 11-13h-7z"/>
-
       </svg>
 
       Pay Now • UPI Payment
-
     </a>
 
   </section>
 
 </main>
 
-
 <footer class="footer">
-
   <strong>KEWAL SONS NX</strong><br>
-
   Thank You For Shopping With Us
-
   <br><br>
-
   Powered by Smart Connect AI
-
 </footer>
 
 </div>
 
-
 <script>
 
-// ======================================
-// BUSINESS LINKS
-// ======================================
+// GOOGLE REVIEW LINK
 
 const GOOGLE_REVIEW_URL =
 "https://maps.app.goo.gl/7kuC9mvnkXFspvTV8";
 
 
-// ======================================
-// REVIEW EXPERIENCE OPTIONS
-// ======================================
+// REVIEW DRAFTS
+// Customer should use only drafts that match their real experience.
 
-const experienceNames = [
-  "collection",
-  "clothing quality",
-  "staff behaviour",
-  "variety of clothes",
-  "pricing and value",
-  "suggestions for improvement"
+const reviewDrafts = [
+
+  // COLLECTION
+
+  [
+    "I had a good shopping experience at KEWAL SONS NX. I liked the collection available in the store.",
+    "The collection at KEWAL SONS NX caught my attention. I found some styles that matched my preferences.",
+    "I visited KEWAL SONS NX and explored its clothing collection. It was a nice shopping experience for me.",
+    "I liked exploring the fashion collection at KEWAL SONS NX. There were styles worth checking out.",
+    "My visit to KEWAL SONS NX was pleasant. I enjoyed looking through the available collection."
+  ],
+
+  // CLOTHING QUALITY
+
+  [
+    "I liked the clothing quality at KEWAL SONS NX. The products I checked matched what I was looking for.",
+    "I had a pleasant experience checking the clothes at KEWAL SONS NX. The quality was an important part of my choice.",
+    "I visited KEWAL SONS NX and liked the clothing options I explored.",
+    "The clothes I selected at KEWAL SONS NX suited my preferences. Overall, it was a good shopping experience.",
+    "I appreciated the quality of the clothing items I checked at KEWAL SONS NX."
+  ],
+
+  // STAFF BEHAVIOUR
+
+  [
+    "My interaction with the staff at KEWAL SONS NX was pleasant. Thank you for the shopping experience.",
+    "I had a nice experience at KEWAL SONS NX. The staff interaction made my visit comfortable.",
+    "The staff at KEWAL SONS NX helped me during my shopping visit. I appreciate their assistance.",
+    "I enjoyed my visit to KEWAL SONS NX. The staff were helpful during my shopping experience.",
+    "Thank you to the team at KEWAL SONS NX for assisting me during my visit."
+  ],
+
+  // VARIETY
+
+  [
+    "I enjoyed exploring the different clothing options at KEWAL SONS NX.",
+    "KEWAL SONS NX had clothing options that were interesting to explore. I had a nice visit.",
+    "I liked checking out the variety of clothes at KEWAL SONS NX.",
+    "My visit to KEWAL SONS NX was enjoyable. I found different styles to explore.",
+    "I appreciated having different clothing options to look through at KEWAL SONS NX."
+  ],
+
+  // PRICING
+
+  [
+    "The prices of the items I checked at KEWAL SONS NX suited my budget.",
+    "I found the pricing of my selected items reasonable for what I was looking for.",
+    "I had a good shopping experience at KEWAL SONS NX and was comfortable with the price of my purchase.",
+    "The items I explored at KEWAL SONS NX offered value that matched my expectations.",
+    "I liked the shopping experience and found options that suited my budget."
+  ],
+
+  // SUGGESTIONS
+
+  [
+    "Thank you for the shopping experience at KEWAL SONS NX. I would like to see even more new styles in the collection.",
+    "My visit to KEWAL SONS NX was useful. More variety in some clothing categories would make the experience even better.",
+    "I appreciate the store's efforts. A few more options in different styles would be a welcome addition.",
+    "Thank you to the team at KEWAL SONS NX. I hope to see more new arrivals in the future.",
+    "I would love to see more options and styles during my next visit."
+  ]
+
 ];
 
-let selectedExperience = "";
+const experienceNames = [
+  "Excellent Collection",
+  "Clothing Quality",
+  "Staff Behaviour",
+  "Variety of Clothes",
+  "Pricing & Value",
+  "Suggestions for Improvement"
+];
 
+let selectedExperience = -1;
 let currentReview = "";
 
 
-// ======================================
-// REVIEW WORDING VARIATIONS
-// ======================================
-
-const openingLines = [
-  "During my visit to KEWAL SONS NX,",
-  "I recently visited KEWAL SONS NX and",
-  "My shopping experience at KEWAL SONS NX was",
-  "While shopping at KEWAL SONS NX,",
-  "I would like to share my experience at KEWAL SONS NX."
-];
-
-const endingLines = [
-  "This was an important part of my shopping experience.",
-  "I appreciate the opportunity to share my feedback.",
-  "I hope the store continues to provide a good shopping experience.",
-  "This reflects my personal experience during the visit.",
-  "I am happy to share my honest feedback."
-];
-
-
-// ======================================
 // SELECT EXPERIENCE
-// ======================================
 
-const optionButtons =
-document.querySelectorAll(".option");
+const optionButtons = document.querySelectorAll(".option");
 
 optionButtons.forEach(button => {
 
@@ -670,15 +666,13 @@ optionButtons.forEach(button => {
 
     button.classList.add("selected");
 
-    selectedExperience = experienceNames[id];
+    selectedExperience = id;
 
-    document.getElementById("reviewBox").style.display =
-      "block";
+    document.getElementById("reviewBox").style.display = "block";
 
     document.getElementById("customerInput").value = "";
 
-    document.getElementById("reviewText").textContent =
-      "Add details about your actual experience and generate your draft.";
+    generateReview();
 
     document.getElementById("reviewBox").scrollIntoView({
       behavior: "smooth",
@@ -690,76 +684,50 @@ optionButtons.forEach(button => {
 });
 
 
-// ======================================
-// RANDOM WORDING HELPER
-// ======================================
-
-function randomItem(array) {
-
-  return array[
-    Math.floor(Math.random() * array.length)
-  ];
-
-}
-
-
-// ======================================
-// GENERATE HONEST REVIEW DRAFT
-// ======================================
+// RANDOM REVIEW DRAFT
 
 function generateReview() {
 
-  const customerInput =
-    document.getElementById("customerInput").value.trim();
-
-  if (!selectedExperience) {
+  if (selectedExperience < 0) {
     alert("Please select an experience first.");
     return;
   }
 
-  if (customerInput.length < 8) {
-    alert("Please describe your actual experience in a few words.");
-    return;
+  const drafts = reviewDrafts[selectedExperience];
+
+  const randomIndex = Math.floor(Math.random() * drafts.length);
+
+  let review = drafts[randomIndex];
+
+  const customerInput =
+    document.getElementById("customerInput").value.trim();
+
+  if (customerInput.length > 0) {
+    review += " " + customerInput;
   }
 
-  const opening = randomItem(openingLines);
-  const ending = randomItem(endingLines);
+  currentReview = review;
 
-  currentReview =
-    opening + " " +
-    customerInput + " " +
-    "My feedback is about " +
-    selectedExperience + ". " +
-    ending;
-
-  document.getElementById("reviewText").textContent =
-    currentReview;
+  document.getElementById("reviewText").textContent = currentReview;
 
 }
 
 
-// ======================================
 // COPY REVIEW
-// ======================================
 
 async function copyReview() {
 
   const text =
     document.getElementById("reviewText").innerText.trim();
 
-  if (
-    !text ||
-    text === "Your review draft will appear here." ||
-    text.startsWith("Add details about")
-  ) {
-    alert("Please generate your review draft first.");
+  if (!text || text === "Select an experience to see a review draft.") {
+    alert("Please select an experience first.");
     return;
   }
 
   try {
 
     await navigator.clipboard.writeText(text);
-
     alert("Review copied successfully!");
 
   } catch(error) {
@@ -771,13 +739,23 @@ async function copyReview() {
 }
 
 
-// ======================================
 // GOOGLE REVIEW
-// ======================================
 
 function openGoogle() {
-
   window.open(GOOGLE_REVIEW_URL, "_blank");
+}
+
+
+// UPDATED UPI PAYMENT FUNCTION
+
+function openUPI(event) {
+
+  event.preventDefault();
+
+  const upiLink =
+  "upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR";
+
+  window.location.href = upiLink;
 
 }
 
