@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -828,7 +829,8 @@ hinglish: [
 "Fresh arrivals achhe rahenge.",
 "Aur styles se browsing better hogi.",
 "Seasonal collections achhi rahengi.",
-"Aur options dekhna achha rahega.",
+"Additional designs welcome rahenge.",
+"More variety dekhna achha rahega.",
 "New styles ka wait rahega.",
 "Fresh fashion choices achhi rahengi.",
 "Next visit par aur designs explore karna chahunga.",
@@ -842,16 +844,28 @@ hinglish: [
 
 };
 
+/* ==================================
+   OPTION SELECTION
+================================== */
+
 optionButtons.forEach(button => {
+
   button.addEventListener("click", () => {
+
     const id = Number(button.dataset.id);
 
     if (selectedExperiences.includes(id)) {
-      selectedExperiences = selectedExperiences.filter(x => x !== id);
+
+      selectedExperiences =
+        selectedExperiences.filter(x => x !== id);
+
       button.classList.remove("selected");
+
     } else {
+
       selectedExperiences.push(id);
       button.classList.add("selected");
+
     }
 
     const reviewBox = document.getElementById("reviewBox");
@@ -862,16 +876,57 @@ optionButtons.forEach(button => {
     if (selectedExperiences.length > 0) {
       generateReview();
     }
+
   });
+
 });
+
+/* RANDOM ITEM */
 
 function randomItem(array) {
   return array[Math.floor(Math.random() * array.length)];
 }
 
+/* SHUFFLE ARRAY */
+
+function shuffleArray(array) {
+
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] =
+      [shuffled[j], shuffled[i]];
+
+  }
+
+  return shuffled;
+}
+
+/* REMOVE FINAL DOT */
+
+function cleanSentence(sentence) {
+  return sentence.trim().replace(/[.!?]+$/, "");
+}
+
+/* ==========================================
+   NEW REVIEW GENERATOR
+
+   1 OPTION = 3 OR 4 SENTENCES
+   MULTIPLE OPTIONS = COMBINED REVIEW
+   ONE PARAGRAPH ONLY
+   ========================================== */
+
 function generateReview() {
-  const language = document.getElementById("language").value;
-  const custom = document.getElementById("customerInput").value.trim();
+
+  const language =
+    document.getElementById("language").value;
+
+  const custom =
+    document.getElementById("customerInput")
+    .value.trim().replace(/\s+/g, " ");
 
   if (selectedExperiences.length === 0) {
     alert("Please select at least one experience.");
@@ -880,56 +935,188 @@ function generateReview() {
 
   const templates = reviews[language];
 
-  // Randomly select categories from customer's selections.
-  const shuffled = [...selectedExperiences]
-    .sort(() => Math.random() - 0.5);
+  // Randomly choose 3 or 4 sentences.
+  const sentenceCount = Math.random() < 0.5 ? 3 : 4;
 
-  const chosen = shuffled.slice(
-    0,
-    Math.min(3, shuffled.length)
+  // Get all selected categories.
+  const categories = shuffleArray(selectedExperiences);
+
+  // Create sentence groups.
+  const groups = Array.from(
+    { length: sentenceCount },
+    () => []
   );
 
-  // Generate natural review sentences.
-  const sentences = chosen.map(id =>
-    randomItem(templates[id])
-  );
+  /*
+    Distribute all selected categories
+    across 3 or 4 sentences.
 
-  let result = sentences.join(" ");
+    If multiple options are selected,
+    two categories can be combined
+    into one sentence using a semicolon.
+  */
 
-  // Add customer's own actual experience.
-  if (custom) {
-    result += " " + custom;
+  categories.forEach((category, index) => {
+
+    const groupIndex = index % sentenceCount;
+
+    groups[groupIndex].push(category);
+
+  });
+
+  // If fewer categories than sentences,
+  // fill remaining sentences with selected categories.
+  while (groups.some(group => group.length === 0)) {
+
+    const emptyIndex = groups.findIndex(
+      group => group.length === 0
+    );
+
+    const category = randomItem(categories);
+
+    groups[emptyIndex].push(category);
+
   }
 
-  // Keep the review short and avoid exact repetition.
+  // Generate sentences.
+  let sentences = groups.map(group => {
+
+    const parts = group.map(category => {
+
+      return cleanSentence(
+        randomItem(templates[category])
+      );
+
+    });
+
+    // Combine multiple selected experiences naturally.
+    return parts.join("; ");
+
+  });
+
+  // Add customer's own actual details.
+  if (custom) {
+
+    const customSentence =
+      cleanSentence(custom);
+
+    // Include customer detail without exceeding 4 sentences.
+    if (sentences.length === 3) {
+
+      sentences.push(customSentence);
+
+    } else {
+
+      sentences[3] += "; " + customSentence;
+
+    }
+
+  }
+
+  // Join everything into ONE paragraph.
+  let result = sentences.join(". ") + ".";
+
+  // Avoid generating the exact same review twice.
   if (result === previousReview) {
-    result = sentences.map((sentence, index) => {
-      if (index === 0) {
-        return randomItem(templates[chosen[0]]);
-      }
-      return sentence;
-    }).join(" ");
+
+    result = generateDifferentReview(
+      templates,
+      categories,
+      sentenceCount,
+      custom
+    );
+
   }
 
   previousReview = result;
 
-  document.getElementById("reviewText").textContent = result;
+  document.getElementById("reviewText").textContent =
+    result;
+
   document.getElementById("copyStatus").textContent = "";
+
 }
 
+/* GENERATE A DIFFERENT REVIEW */
+
+function generateDifferentReview(
+  templates,
+  categories,
+  sentenceCount,
+  custom
+) {
+
+  let sentences = [];
+
+  for (let i = 0; i < sentenceCount; i++) {
+
+    const category =
+      categories[i % categories.length];
+
+    let sentence = cleanSentence(
+      randomItem(templates[category])
+    );
+
+    // Sometimes combine another selected experience.
+    if (categories.length > 1 && Math.random() < 0.7) {
+
+      const otherCategory =
+        categories[(i + 1) % categories.length];
+
+      const extra = cleanSentence(
+        randomItem(templates[otherCategory])
+      );
+
+      sentence += "; " +
+        extra.charAt(0).toLowerCase() +
+        extra.slice(1);
+
+    }
+
+    sentences.push(sentence);
+
+  }
+
+  if (custom) {
+
+    const detail = cleanSentence(custom);
+
+    if (sentences.length === 3) {
+      sentences.push(detail);
+    } else {
+      sentences[3] += "; " + detail;
+    }
+
+  }
+
+  return sentences.join(". ") + ".";
+
+}
+
+/* ==================================
+   COPY AND OPEN GOOGLE
+================================== */
+
 async function copyAndOpenGoogle() {
-  const reviewElement = document.getElementById("reviewText");
-  const review = reviewElement.innerText.trim();
+
+  const reviewElement =
+    document.getElementById("reviewText");
+
+  const review =
+    reviewElement.innerText.trim();
 
   if (
     !review ||
     review === "Select an experience to generate your review."
   ) {
+
     alert("Please generate a review first.");
     return;
+
   }
 
   try {
+
     await navigator.clipboard.writeText(review);
 
     document.getElementById("copyStatus").textContent =
@@ -938,25 +1125,35 @@ async function copyAndOpenGoogle() {
     window.location.href = GOOGLE_REVIEW_URL;
 
   } catch (error) {
+
     const temp = document.createElement("textarea");
+
     temp.value = review;
 
     document.body.appendChild(temp);
+
     temp.select();
 
     const copied = document.execCommand("copy");
+
     document.body.removeChild(temp);
 
     if (copied) {
+
       document.getElementById("copyStatus").textContent =
         "Review copied! Opening Google Review...";
 
       window.location.href = GOOGLE_REVIEW_URL;
+
     } else {
+
       document.getElementById("copyStatus").textContent =
         "Please copy your review manually.";
+
     }
+
   }
+
 }
 
 </script>
