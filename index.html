@@ -234,8 +234,8 @@ textarea::placeholder {
   background: #20233a;
   color: #f5f0ff;
   font-size: 12px;
-  line-height: 1.6;
-  min-height: 65px;
+  line-height: 1.9;
+  min-height: 85px;
   margin-bottom: 10px;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -491,7 +491,8 @@ textarea::placeholder {
           d="M13.5 21v-8h2.8l.4-3h-3.2V8.1
           c0-.9.3-1.5 1.6-1.5h1.7V4
           c-.3 0-1.3-.1-2.5-.1
-          -2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.6v8z"/>
+          -2.5 0-4.2 1.5-4.2 4.3V10
+          H7.5v3h2.6v8z"/>
       </svg>
       Follow us on Facebook
     </a>
@@ -551,9 +552,8 @@ let previousReview = "";
 const optionButtons = document.querySelectorAll(".option");
 
 /* ==================================
-   SHORT REVIEW TEMPLATES
-   20 VARIATIONS PER CATEGORY
-================================== */
+   REVIEW TEMPLATES
+   ================================== */
 
 const reviews = {
 
@@ -828,8 +828,7 @@ hinglish: [
 "Fresh arrivals achhe rahenge.",
 "Aur styles se browsing better hogi.",
 "Seasonal collections achhi rahengi.",
-"Additional designs welcome rahenge.",
-"More variety dekhna achha rahega.",
+"Aur options dekhna achha rahega.",
 "New styles ka wait rahega.",
 "Fresh fashion choices achhi rahengi.",
 "Next visit par aur designs explore karna chahunga.",
@@ -856,6 +855,7 @@ optionButtons.forEach(button => {
     }
 
     const reviewBox = document.getElementById("reviewBox");
+
     reviewBox.style.display =
       selectedExperiences.length > 0 ? "block" : "none";
 
@@ -880,35 +880,35 @@ function generateReview() {
 
   const templates = reviews[language];
 
-  // Select one or two actual experience categories.
+  // Randomly select categories from customer's selections.
   const shuffled = [...selectedExperiences]
     .sort(() => Math.random() - 0.5);
 
-  const chosen = shuffled.slice(0, 2);
+  const chosen = shuffled.slice(
+    0,
+    Math.min(3, shuffled.length)
+  );
 
+  // Generate natural review sentences.
   const sentences = chosen.map(id =>
     randomItem(templates[id])
   );
 
   let result = sentences.join(" ");
 
-  // Add customer's own details only if they fit the short review.
-  if (custom && (result + " " + custom).length <= 180) {
+  // Add customer's own actual experience.
+  if (custom) {
     result += " " + custom;
   }
 
-  // Avoid repeating the exact same generated draft.
+  // Keep the review short and avoid exact repetition.
   if (result === previousReview) {
-    const firstCategory = chosen[0];
-    result = randomItem(templates[firstCategory]);
-
-    if (chosen.length > 1) {
-      result += " " + randomItem(templates[chosen[1]]);
-    }
-
-    if (custom && (result + " " + custom).length <= 180) {
-      result += " " + custom;
-    }
+    result = sentences.map((sentence, index) => {
+      if (index === 0) {
+        return randomItem(templates[chosen[0]]);
+      }
+      return sentence;
+    }).join(" ");
   }
 
   previousReview = result;
@@ -940,6 +940,7 @@ async function copyAndOpenGoogle() {
   } catch (error) {
     const temp = document.createElement("textarea");
     temp.value = review;
+
     document.body.appendChild(temp);
     temp.select();
 
