@@ -228,16 +228,17 @@ textarea::placeholder {
 }
 
 .review-text {
-  padding: 15px;
+  padding: 12px;
   border-radius: 12px;
   border: 1px solid #62527d;
   background: #20233a;
   color: #f5f0ff;
-  font-size: 13px;
-  line-height: 1.8;
-  min-height: 110px;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 65px;
   margin-bottom: 10px;
   overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .note {
@@ -337,6 +338,7 @@ textarea::placeholder {
 </head>
 
 <body>
+
 <div class="container">
 
 <header class="hero">
@@ -351,85 +353,103 @@ textarea::placeholder {
     <span>🛍️</span>
     <span>👔</span>
   </div>
+
   <div class="fashion-caption">
     FASHION FOR EVERY GENERATION<br>
     STYLE • QUALITY • COMFORT
   </div>
+
   <div class="fashion-badge">
     ✦ YOUR STYLE, OUR PASSION ✦
   </div>
 </section>
 
 <main class="content">
+
   <h1 class="heading">Thank You For Visiting!</h1>
+
   <p class="subheading">
     Your shopping experience matters to us.<br>
     Share your honest feedback with us.
   </p>
 
   <h3>What did you experience today?</h3>
+
   <p class="note" style="margin-bottom:12px">
     You can select more than one option.
   </p>
 
   <div class="options" id="options">
+
     <button class="option" type="button" data-id="0">
       <span class="option-icon">✨</span>
       Excellent Collection
       <span class="checkmark">✓</span>
     </button>
+
     <button class="option" type="button" data-id="1">
       <span class="option-icon">👗</span>
       Clothing Quality
       <span class="checkmark">✓</span>
     </button>
+
     <button class="option" type="button" data-id="2">
       <span class="option-icon">😊</span>
       Staff Behaviour
       <span class="checkmark">✓</span>
     </button>
+
     <button class="option" type="button" data-id="3">
       <span class="option-icon">🛍️</span>
       Variety of Clothes
       <span class="checkmark">✓</span>
     </button>
+
     <button class="option" type="button" data-id="4">
       <span class="option-icon">💰</span>
       Pricing & Value
       <span class="checkmark">✓</span>
     </button>
+
     <button class="option" type="button" data-id="5">
       <span class="option-icon">💬</span>
       Suggestions for Improvement
       <span class="checkmark">✓</span>
     </button>
+
   </div>
 
   <section class="review-box" id="reviewBox">
+
     <h3>✨ AI Review Generator</h3>
+
     <p class="note">
-      Your review changes when you select an experience.
+      Short and natural review suggestions.
     </p>
 
     <label class="input-label" for="language">
       Select Review Language
     </label>
+
     <select id="language" class="language-select">
-      <option value="hinglish">Hinglish</option>
       <option value="english">English</option>
+      <option value="hinglish">Hinglish</option>
     </select>
 
     <label class="input-label" for="customerInput">
       Add Your Own Details (Optional)
     </label>
+
     <textarea id="customerInput"
       placeholder="Write about your actual shopping experience..."></textarea>
 
-    <button class="btn generate-btn" type="button" onclick="generateReview()">
+    <button class="btn generate-btn" type="button"
+      onclick="generateReview()">
       ✨ Generate Another Review
     </button>
 
     <h3 style="margin-top:20px">Your Review</h3>
+
     <div class="review-text" id="reviewText"
       contenteditable="true"
       aria-label="Editable review draft">Select an experience to generate your review.</div>
@@ -438,13 +458,17 @@ textarea::placeholder {
       Please check and edit the review to match your real experience before posting.
     </p>
 
-    <button class="btn google-btn" type="button" onclick="copyAndOpenGoogle()">
+    <button class="btn google-btn" type="button"
+      onclick="copyAndOpenGoogle()">
       📋 Copy Review & Continue to Google ⭐
     </button>
+
     <p class="note" id="copyStatus"></p>
+
   </section>
 
   <section class="social">
+
     <h2 class="social-title">Stay Connected With Us</h2>
 
     <a class="social-btn"
@@ -472,7 +496,8 @@ textarea::placeholder {
       Follow us on Facebook
     </a>
 
-    <a class="social-btn" href="https://wa.me/919825616091"
+    <a class="social-btn"
+      href="https://wa.me/919825616091"
       target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24">
         <path fill="#25D366"
@@ -496,11 +521,14 @@ textarea::placeholder {
     <a class="social-btn"
       href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
       <svg viewBox="0 0 24 24">
-        <path fill="#26835E" d="M12 2L4 13h6l-1 9 11-13h-7z"/>
+        <path fill="#26835E"
+          d="M12 2L4 13h6l-1 9 11-13h-7z"/>
       </svg>
       Pay Now • UPI Payment
     </a>
+
   </section>
+
 </main>
 
 <footer class="footer">
@@ -509,6 +537,7 @@ textarea::placeholder {
   <br><br>
   Powered by Smart Connect AI
 </footer>
+
 </div>
 
 <script>
@@ -517,195 +546,309 @@ const GOOGLE_REVIEW_URL =
 "https://search.google.com/local/writereview?placeid=ChIJG-iqUPOEXjkR3PTfymbNM1g";
 
 let selectedExperiences = [];
-const optionButtons = document.querySelectorAll(".option");
-
-/* Natural wording options: 5 per category */
-
-const reviewSentences = {
-english: [
-[
-"I liked the collection I got to browse through.",
-"There were some nice designs worth checking out.",
-"I found a few styles that caught my attention.",
-"The collection had some interesting choices.",
-"I enjoyed looking through the available outfits."
-],
-[
-"The fabric and finishing looked good to me.",
-"I liked the quality of the clothes I checked.",
-"The material felt nice when I explored the items.",
-"The quality of the pieces I saw was satisfying.",
-"I was happy with the clothing quality I checked."
-],
-[
-"The staff were helpful when I needed assistance.",
-"I had a pleasant interaction with the store team.",
-"The team was polite and answered my questions.",
-"I appreciated the help I received from the staff.",
-"The staff made it comfortable to browse around."
-],
-[
-"I liked having different clothing styles to explore.",
-"There were quite a few options to look through.",
-"I enjoyed checking out the different styles.",
-"The store had a range of clothing choices.",
-"I found the variety interesting."
-],
-[
-"I found some options that suited my budget.",
-"The prices seemed reasonable for the items I checked.",
-"I liked having choices at different price points.",
-"The pricing was worth considering for the pieces I saw.",
-"I found the prices comfortable for my budget."
-],
-[
-"I would like to see more new designs in future.",
-"More options in some categories would be nice.",
-"Adding more new arrivals could make the collection even better.",
-"I would love to see some additional styles next time.",
-"A few more design choices would be a welcome addition."
-]
-],
-hinglish: [
-[
-"Collection mein kuch designs mujhe kaafi achhe lage.",
-"Yahan browse karne ke liye achhe options the.",
-"Mujhe kuch styles dekhne mein kaafi interesting lage.",
-"Collection mein different choices dekhne ko mili.",
-"Outfits explore karna achha laga."
-],
-[
-"Jo clothes maine check kiye unka fabric achha laga.",
-"Clothes ki quality mujhe kaafi theek lagi.",
-"Material aur finishing mujhe pasand aayi.",
-"Maine jo items dekhe unki quality satisfying lagi.",
-"Clothing quality ko lekar mera experience achha raha."
-],
-[
-"Staff ne zarurat padne par achhi help ki.",
-"Store team ke saath interaction achha raha.",
-"Staff polite tha aur questions ka jawab diya.",
-"Team ki assistance mujhe helpful lagi.",
-"Staff ke saath baat karke achha laga."
-],
-[
-"Yahan different clothing styles explore karne ko mile.",
-"Clothes ke kaafi options dekhne ko mile.",
-"Different styles check karna achha laga.",
-"Store mein clothing choices ki variety thi.",
-"Mujhe available variety interesting lagi."
-],
-[
-"Kuch options mere budget ke according the.",
-"Items ki pricing mujhe reasonable lagi.",
-"Different price range mein options milna achha laga.",
-"Jo items maine dekhe unki pricing theek lagi.",
-"Mujhe apne budget ke hisaab se choices mili."
-],
-[
-"Future mein aur naye designs dekhna achha rahega.",
-"Kuch categories mein aur options add ho sakte hain.",
-"New arrivals aur add honge to collection aur achhi lagegi.",
-"Next visit par kuch aur styles dekhna chahunga.",
-"Thode aur design options ek achha addition honge."
-]
-]
-};
-
-/* Different openings and endings */
-
-const intros = {
-english: [
-"I visited KEWAL SONS NX recently.",
-"I stopped by KEWAL SONS NX for a look around.",
-"I got a chance to explore KEWAL SONS NX.",
-"During my visit to KEWAL SONS NX,",
-"I checked out KEWAL SONS NX recently."
-],
-hinglish: [
-"Recently KEWAL SONS NX jaana hua.",
-"Main KEWAL SONS NX par shopping ke liye gaya tha.",
-"KEWAL SONS NX visit karne ka mauka mila.",
-"Store par visit ke dauran,",
-"Recently maine store explore kiya."
-]
-};
-
-const endings = {
-english: [
-"Overall, it was nice checking out the store.",
-"Thanks to the team for their assistance.",
-"I would be happy to explore the store again.",
-"That was my experience during this visit."
-],
-hinglish: [
-"Overall, store explore karke achha laga.",
-"Help ke liye team ko thank you.",
-"Future mein phir se visit karna achha rahega.",
-"Ye mera is visit ka experience raha."
-]
-};
-
-function randomItem(array) {
-  return array[Math.floor(Math.random() * array.length)];
-}
-
-/* Avoid repeating the same generated wording */
-
 let previousReview = "";
 
-function generateReview() {
-  if (selectedExperiences.length === 0) {
-    document.getElementById("reviewText").innerText =
-      "Please select an experience first.";
-    return;
-  }
+const optionButtons = document.querySelectorAll(".option");
 
-  const language = document.getElementById("language").value;
-  const customerInput =
-    document.getElementById("customerInput").value.trim();
+/* ==================================
+   SHORT REVIEW TEMPLATES
+   20 VARIATIONS PER CATEGORY
+================================== */
 
-  const introList = [...intros[language]];
-  const endingList = [...endings[language]];
+const reviews = {
 
-  let review = "";
-  let attempts = 0;
+english: [
 
-  do {
-    let sentences = [];
+[
+"Really liked the collection here.",
+"Some lovely designs caught my eye.",
+"Found some nice styles to explore.",
+"The collection was quite impressive.",
+"Enjoyed browsing the available outfits.",
+"Quite a nice range of designs.",
+"Found some styles worth checking out.",
+"Really enjoyed exploring the collection.",
+"Nice designs and good options.",
+"The outfits had some interesting styles.",
+"Liked the overall collection.",
+"Some great fashion choices here.",
+"Found the selection quite appealing.",
+"Enjoyed checking out the latest styles.",
+"Nice collection with interesting options.",
+"The designs were worth exploring.",
+"Found some outfits I really liked.",
+"Good options to browse through.",
+"The collection had some attractive styles.",
+"Had a nice time exploring the outfits."
+],
 
-    selectedExperiences.forEach(id => {
-      sentences.push(randomItem(reviewSentences[language][id]));
-    });
+[
+"The fabric quality felt really good.",
+"Liked the material and finishing.",
+"The clothes felt comfortable.",
+"The quality looked quite good.",
+"Really liked the clothing quality.",
+"The finishing was nice.",
+"The material felt pleasant.",
+"Good quality in the pieces I checked.",
+"The fabric was nice to explore.",
+"Liked the overall quality.",
+"The clothes looked well finished.",
+"Quality was satisfying.",
+"The material felt good to me.",
+"Nice fabric and finishing.",
+"The clothing quality was impressive.",
+"Found the material quite comfortable.",
+"The pieces looked nicely made.",
+"Good quality in the outfits I checked.",
+"Liked the fabric of the clothes.",
+"The finishing caught my attention."
+],
 
-    review =
-      randomItem(introList) + " " +
-      sentences.join(" ");
+[
+"The staff were polite and helpful.",
+"Really appreciated the team's assistance.",
+"Had a pleasant interaction with the staff.",
+"The team was friendly and welcoming.",
+"Staff behaviour was quite nice.",
+"Received helpful assistance during my visit.",
+"The staff were cooperative.",
+"Liked the friendly service.",
+"The team answered my questions nicely.",
+"Staff made browsing comfortable.",
+"Had a good interaction with the team.",
+"The staff were approachable.",
+"Appreciated the polite behaviour.",
+"The team was helpful throughout.",
+"Nice and friendly staff.",
+"Received good guidance from the team.",
+"The staff communicated nicely.",
+"Enjoyed the helpful service.",
+"The team was welcoming.",
+"Good customer service experience."
+],
 
-    if (customerInput) {
-      review += " " + customerInput;
-    }
+[
+"Liked the variety of clothes available.",
+"Quite a few styles to explore.",
+"Good variety of clothing options.",
+"Different styles were available.",
+"Enjoyed exploring the clothing range.",
+"Found plenty of interesting choices.",
+"The variety was nice.",
+"Good selection of different outfits.",
+"Liked the range of styles.",
+"Many options worth checking out.",
+"The clothing range was impressive.",
+"Nice variety for different tastes.",
+"Enjoyed browsing the different styles.",
+"Found the selection interesting.",
+"Different clothing choices were available.",
+"The variety made browsing enjoyable.",
+"Good range of fashion options.",
+"Quite a nice clothing selection.",
+"Liked the available styles.",
+"Interesting variety of outfits."
+],
 
-    review += " " + randomItem(endingList);
+[
+"Prices seemed reasonable to me.",
+"Found options that suited my budget.",
+"Liked the available price range.",
+"The pricing felt quite fair.",
+"Good options at reasonable prices.",
+"Found the prices comfortable.",
+"The pricing was worth considering.",
+"Nice choices for different budgets.",
+"Value seemed good for the items checked.",
+"Liked the balance of price and quality.",
+"Prices looked reasonable.",
+"Found some budget-friendly options.",
+"The available prices seemed fair.",
+"Good value in the options I explored.",
+"Pricing was comfortable for my budget.",
+"Some nice options at fair prices.",
+"Liked the overall pricing.",
+"Found suitable options within my budget.",
+"Different price ranges were available.",
+"Reasonable choices to explore."
+],
 
-    attempts++;
-  } while (review === previousReview && attempts < 30);
+[
+"Would love to see more new arrivals.",
+"More fresh designs would be nice.",
+"Some additional styles would be great.",
+"Would like more options in future.",
+"New collections would be interesting.",
+"More designs could be a nice addition.",
+"Would enjoy seeing more variety.",
+"Some extra choices would be helpful.",
+"Fresh arrivals would be great.",
+"More styles would make browsing better.",
+"Would love more seasonal collections.",
+"Additional designs would be welcome.",
+"More options in some categories would help.",
+"Looking forward to seeing new styles.",
+"Some fresh fashion choices would be nice.",
+"Would like to explore more designs next time.",
+"More variety could improve the experience.",
+"New arrivals would be worth checking out.",
+"Would appreciate more clothing options.",
+"Hope to see more styles in future."
+]
 
-  previousReview = review;
+],
 
-  document.getElementById("reviewText").innerText = review;
-  document.getElementById("copyStatus").innerText = "";
-}
+hinglish: [
 
-/* Multiple selection */
+[
+"Yahan ki collection kaafi achhi lagi.",
+"Kuch designs ne mera attention attract kiya.",
+"Achhe styles explore karne ko mile.",
+"Collection kaafi impressive lagi.",
+"Outfits browse karke achha laga.",
+"Designs ki range kaafi nice thi.",
+"Kuch styles check karne layak the.",
+"Collection explore karna achha raha.",
+"Nice designs aur achhe options the.",
+"Outfits ke styles interesting lage.",
+"Overall collection pasand aayi.",
+"Fashion ke kaafi achhe choices the.",
+"Selection mujhe kaafi appealing lagi.",
+"Latest styles check karna achha laga.",
+"Collection mein interesting options the.",
+"Designs explore karne layak the.",
+"Kuch outfits mujhe kaafi pasand aaye.",
+"Browse karne ke liye achhe options the.",
+"Collection mein attractive styles the.",
+"Outfits explore karke achha experience raha."
+],
+
+[
+"Fabric quality mujhe kaafi achhi lagi.",
+"Material aur finishing pasand aayi.",
+"Clothes comfortable lage.",
+"Quality kaafi achhi lagi.",
+"Clothing quality mujhe pasand aayi.",
+"Finishing achhi thi.",
+"Material ka feel nice tha.",
+"Jo pieces check kiye unki quality achhi thi.",
+"Fabric kaafi achha laga.",
+"Overall quality satisfying thi.",
+"Clothes ki finishing achhi lagi.",
+"Quality ko lekar experience achha raha.",
+"Material mujhe comfortable laga.",
+"Fabric aur finishing dono achhe the.",
+"Clothing quality impressive lagi.",
+"Material kaafi comfortable laga.",
+"Pieces nicely made lage.",
+"Outfits ki quality achhi lagi.",
+"Clothes ka fabric pasand aaya.",
+"Finishing kaafi achhi lagi."
+],
+
+[
+"Staff ka behaviour polite aur helpful tha.",
+"Team ki assistance achhi lagi.",
+"Staff ke saath interaction pleasant raha.",
+"Team friendly aur welcoming thi.",
+"Staff ka behaviour kaafi nice tha.",
+"Visit ke time achhi help mili.",
+"Staff cooperative tha.",
+"Friendly service achhi lagi.",
+"Team ne questions ka achhe se jawab diya.",
+"Staff ne browsing comfortable banayi.",
+"Team ke saath experience achha raha.",
+"Staff approachable laga.",
+"Polite behaviour appreciate kiya.",
+"Team ne achhi help ki.",
+"Staff kaafi friendly tha.",
+"Team se achhi guidance mili.",
+"Staff ne nicely communicate kiya.",
+"Helpful service achhi lagi.",
+"Team welcoming thi.",
+"Customer service ka experience achha raha."
+],
+
+[
+"Yahan clothes ki variety achhi lagi.",
+"Kaafi different styles explore kiye.",
+"Clothing options ki variety achhi thi.",
+"Different styles available the.",
+"Clothing range explore karna achha laga.",
+"Kaafi interesting choices mili.",
+"Variety mujhe achhi lagi.",
+"Different outfits ka achha selection tha.",
+"Styles ki range pasand aayi.",
+"Check karne ke liye kaafi options the.",
+"Clothing range impressive thi.",
+"Different tastes ke liye choices thi.",
+"Different styles browse karna achha laga.",
+"Selection interesting thi.",
+"Clothing ki different choices thi.",
+"Variety ki wajah se browsing achhi rahi.",
+"Fashion options ki range achhi thi.",
+"Clothes ka selection kaafi nice tha.",
+"Available styles pasand aaye.",
+"Outfits ki variety interesting thi."
+],
+
+[
+"Prices mujhe reasonable lage.",
+"Mere budget ke according options mile.",
+"Available price range achhi lagi.",
+"Pricing kaafi fair lagi.",
+"Reasonable prices par achhe options the.",
+"Prices comfortable lage.",
+"Pricing consider karne layak thi.",
+"Different budgets ke liye choices thi.",
+"Items ki value achhi lagi.",
+"Price aur quality ka balance pasand aaya.",
+"Prices reasonable the.",
+"Budget-friendly options mile.",
+"Available prices fair lage.",
+"Achhi pricing par options mile.",
+"Pricing mere budget ke according thi.",
+"Fair prices par nice choices thi.",
+"Overall pricing achhi lagi.",
+"Budget mein suitable options mile.",
+"Different price ranges available thi.",
+"Reasonable options explore karne ko mile."
+],
+
+[
+"Future mein aur new arrivals dekhna achha rahega.",
+"Aur fresh designs add hone chahiye.",
+"Kuch extra styles achhe rahenge.",
+"Future mein aur options dekhna chahunga.",
+"New collections interesting rahengi.",
+"Aur designs add karna nice rahega.",
+"More variety dekhna pasand karunga.",
+"Kuch extra choices helpful rahengi.",
+"Fresh arrivals achhe rahenge.",
+"Aur styles se browsing better hogi.",
+"Seasonal collections achhi rahengi.",
+"Additional designs welcome rahenge.",
+"More variety dekhna achha rahega.",
+"New styles ka wait rahega.",
+"Fresh fashion choices achhi rahengi.",
+"Next visit par aur designs explore karna chahunga.",
+"More options se experience aur better hoga.",
+"New arrivals check karna pasand karunga.",
+"Aur clothing options helpful rahenge.",
+"Future mein aur styles dekhne ki expectation hai."
+]
+
+]
+
+};
 
 optionButtons.forEach(button => {
   button.addEventListener("click", () => {
     const id = Number(button.dataset.id);
 
     if (selectedExperiences.includes(id)) {
-      selectedExperiences =
-        selectedExperiences.filter(item => item !== id);
+      selectedExperiences = selectedExperiences.filter(x => x !== id);
       button.classList.remove("selected");
     } else {
       selectedExperiences.push(id);
@@ -713,91 +856,109 @@ optionButtons.forEach(button => {
     }
 
     const reviewBox = document.getElementById("reviewBox");
+    reviewBox.style.display =
+      selectedExperiences.length > 0 ? "block" : "none";
 
     if (selectedExperiences.length > 0) {
-      reviewBox.style.display = "block";
       generateReview();
-    } else {
-      reviewBox.style.display = "none";
     }
   });
 });
 
-document.getElementById("language").addEventListener("change", () => {
-  if (selectedExperiences.length > 0) {
-    generateReview();
-  }
-});
-
-/* Copy fallback */
-
-function fallbackCopy(text) {
-  const temp = document.createElement("textarea");
-  temp.value = text;
-  temp.style.position = "fixed";
-  temp.style.left = "-9999px";
-
-  document.body.appendChild(temp);
-  temp.focus();
-  temp.select();
-
-  let copied = false;
-
-  try {
-    copied = document.execCommand("copy");
-  } catch (error) {
-    copied = false;
-  }
-
-  document.body.removeChild(temp);
-  return copied;
+function randomItem(array) {
+  return array[Math.floor(Math.random() * array.length)];
 }
 
-/* Copy and open Google */
+function generateReview() {
+  const language = document.getElementById("language").value;
+  const custom = document.getElementById("customerInput").value.trim();
 
-async function copyAndOpenGoogle() {
-  const review =
-    document.getElementById("reviewText").innerText.trim();
-
-  const status =
-    document.getElementById("copyStatus");
-
-  if (
-    !review ||
-    review === "Select an experience to generate your review." ||
-    review === "Please select an experience first."
-  ) {
-    alert("Please select an experience and generate a review first.");
+  if (selectedExperiences.length === 0) {
+    alert("Please select at least one experience.");
     return;
   }
 
-  status.innerText = "Copying your review...";
+  const templates = reviews[language];
 
-  let copied = false;
+  // Select one or two actual experience categories.
+  const shuffled = [...selectedExperiences]
+    .sort(() => Math.random() - 0.5);
 
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(review);
-      copied = true;
-    } catch (error) {
-      copied = false;
+  const chosen = shuffled.slice(0, 2);
+
+  const sentences = chosen.map(id =>
+    randomItem(templates[id])
+  );
+
+  let result = sentences.join(" ");
+
+  // Add customer's own details only if they fit the short review.
+  if (custom && (result + " " + custom).length <= 180) {
+    result += " " + custom;
+  }
+
+  // Avoid repeating the exact same generated draft.
+  if (result === previousReview) {
+    const firstCategory = chosen[0];
+    result = randomItem(templates[firstCategory]);
+
+    if (chosen.length > 1) {
+      result += " " + randomItem(templates[chosen[1]]);
+    }
+
+    if (custom && (result + " " + custom).length <= 180) {
+      result += " " + custom;
     }
   }
 
-  if (!copied) {
-    copied = fallbackCopy(review);
+  previousReview = result;
+
+  document.getElementById("reviewText").textContent = result;
+  document.getElementById("copyStatus").textContent = "";
+}
+
+async function copyAndOpenGoogle() {
+  const reviewElement = document.getElementById("reviewText");
+  const review = reviewElement.innerText.trim();
+
+  if (
+    !review ||
+    review === "Select an experience to generate your review."
+  ) {
+    alert("Please generate a review first.");
+    return;
   }
 
-  if (copied) {
-    status.innerText = "Review copied. Opening Google Review...";
-  } else {
-    status.innerText =
-      "Automatic copy was blocked. Please copy the review manually.";
-  }
+  try {
+    await navigator.clipboard.writeText(review);
 
-  window.location.assign(GOOGLE_REVIEW_URL);
+    document.getElementById("copyStatus").textContent =
+      "Review copied! Opening Google Review...";
+
+    window.location.href = GOOGLE_REVIEW_URL;
+
+  } catch (error) {
+    const temp = document.createElement("textarea");
+    temp.value = review;
+    document.body.appendChild(temp);
+    temp.select();
+
+    const copied = document.execCommand("copy");
+    document.body.removeChild(temp);
+
+    if (copied) {
+      document.getElementById("copyStatus").textContent =
+        "Review copied! Opening Google Review...";
+
+      window.location.href = GOOGLE_REVIEW_URL;
+    } else {
+      document.getElementById("copyStatus").textContent =
+        "Please copy your review manually.";
+    }
+  }
 }
 
 </script>
+
 </body>
 </html>
