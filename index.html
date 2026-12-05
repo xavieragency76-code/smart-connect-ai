@@ -1,92 +1,87 @@
-// GOOGLE REVIEW LINK
-
 const GOOGLE_REVIEW_URL =
 "https://search.google.com/local/writereview?placeid=ChIJG-iqUPOEXjkR3PTfymbNM1g";
-
-
-// SELECTED OPTIONS
 
 let selectedExperiences = [];
 
 const optionButtons = document.querySelectorAll(".option");
 
 
-// HUMAN-STYLE REVIEW SENTENCES
+// HUMAN STYLE REVIEW SENTENCES
 
 const reviewSentences = {
 
   english: [
 
-    // 0 COLLECTION
+    // COLLECTION
     [
-      "I really enjoyed looking through the collection.",
-      "There were quite a few interesting designs to explore.",
-      "I liked the styles available at the store.",
-      "The collection had some nice options.",
-      "Found some interesting fashion choices during my visit.",
-      "I enjoyed checking out the different designs.",
-      "The collection was quite interesting to explore.",
-      "I liked the overall selection of fashion items."
+      "The collection was really nice to explore.",
+      "I found some styles that I genuinely liked.",
+      "There were some interesting designs available.",
+      "I enjoyed looking through the different collections.",
+      "The store had some nice fashion options.",
+      "I liked the overall selection here.",
+      "Quite a few designs caught my attention.",
+      "Found some nice options while exploring the store."
     ],
 
-    // 1 QUALITY
+    // QUALITY
     [
-      "The clothes I checked had nice quality and finishing.",
-      "I liked the fabric quality of the items I explored.",
-      "The clothing quality was something I appreciated.",
-      "I was happy with the quality of the clothes I checked.",
-      "The fabric and finishing caught my attention.",
-      "The quality of the items I explored was good.",
-      "I liked the overall feel and quality of the clothing.",
-      "The clothes I looked at matched my expectations."
+      "The fabric quality was pretty good.",
+      "I liked the quality and finishing of the clothes.",
+      "The clothes I checked felt good quality-wise.",
+      "I was happy with the quality of the items I explored.",
+      "The overall clothing quality was nice.",
+      "I liked the fabric and finishing.",
+      "The quality was quite good from what I checked.",
+      "The clothes matched my expectations."
     ],
 
-    // 2 STAFF
+    // STAFF
     [
-      "The staff were friendly and helpful.",
-      "Had a pleasant interaction with the store team.",
-      "The team was helpful whenever I needed assistance.",
-      "I appreciated the way the staff handled my queries.",
-      "The staff made my shopping experience comfortable.",
-      "Really appreciated the helpful attitude of the team.",
-      "The interaction with the staff was quite nice.",
-      "The team was polite and supportive during my visit."
+      "The staff were really helpful.",
+      "Everyone was polite and friendly.",
+      "Had a nice interaction with the store team.",
+      "The staff helped me with my queries.",
+      "I liked how the team assisted me.",
+      "The people here were quite welcoming.",
+      "The staff behaviour was pleasant.",
+      "Got proper assistance during my visit."
     ],
 
-    // 3 VARIETY
+    // VARIETY
     [
-      "There were different styles and designs to choose from.",
-      "I liked having so many options to explore.",
-      "The variety of clothing was quite nice.",
-      "Found different styles under one roof.",
-      "There were plenty of interesting options to look through.",
-      "I enjoyed exploring the different clothing choices.",
-      "The store had a nice range of styles.",
-      "I liked the variety available across the collection."
+      "There were plenty of styles to look through.",
+      "I liked the variety available here.",
+      "Found different designs and options under one roof.",
+      "The range of clothes was quite interesting.",
+      "There were options for different preferences.",
+      "I enjoyed checking out the different styles.",
+      "The variety made it interesting to explore the store.",
+      "Quite a good range of clothing options."
     ],
 
-    // 4 PRICING
+    // PRICING
     [
-      "The prices of the items I checked seemed reasonable.",
-      "I found some options within my preferred budget.",
-      "The pricing was something I appreciated.",
-      "There were options available at different price points.",
-      "I liked the range of pricing available.",
-      "The prices matched my expectations.",
-      "I found the pricing suitable for the items I explored.",
-      "There were some good options within my budget."
+      "The prices seemed reasonable to me.",
+      "I found some options within my budget.",
+      "The pricing was quite decent.",
+      "There were options available at different prices.",
+      "I liked the pricing of the items I checked.",
+      "The prices were according to my expectations.",
+      "Found some suitable options for my budget.",
+      "The pricing was something I appreciated."
     ],
 
-    // 5 SUGGESTIONS
+    // SUGGESTIONS
     [
-      "It would be nice to see more new arrivals in the future.",
-      "I would love to explore even more designs next time.",
-      "Adding more styles in different categories could be nice.",
-      "Looking forward to seeing some fresh collections.",
-      "A few more design options would make the collection even better.",
-      "It would be great to see more new styles on my next visit.",
-      "More variety in some categories could be a nice addition.",
-      "Hope to see more interesting collections in the future."
+      "Would love to see more new arrivals here.",
+      "More designs in some categories would be nice.",
+      "It would be great to have even more styles.",
+      "Looking forward to seeing new collections.",
+      "A little more variety would make things even better.",
+      "Hope to see some fresh designs next time.",
+      "More options in different categories would be welcome.",
+      "Would be nice to see more new styles in the future."
     ]
 
   ],
@@ -94,76 +89,76 @@ const reviewSentences = {
 
   hinglish: [
 
-    // 0 COLLECTION
+    // COLLECTION
     [
-      "Mujhe yahan ki collection explore karke achha laga.",
-      "Store mein kaafi interesting designs dekhne ko mile.",
-      "Yahan ke fashion options mujhe kaafi pasand aaye.",
-      "Collection mein kuch really nice options the.",
-      "Different designs explore karne mein achha laga.",
-      "Mujhe store ka overall collection achha laga.",
-      "Yahan fashion ke kaafi interesting options available the.",
-      "Collection dekhkar shopping experience achha raha."
+      "Yahan ki collection dekhkar achha laga.",
+      "Mujhe kuch designs kaafi pasand aaye.",
+      "Store mein achhe fashion options dekhne ko mile.",
+      "Collection explore karne mein maza aaya.",
+      "Yahan ke kuch styles really nice lage.",
+      "Overall collection mujhe achhi lagi.",
+      "Kaafi saare interesting designs dekhne ko mile.",
+      "Mujhe yahan ki fashion collection pasand aayi."
     ],
 
-    // 1 QUALITY
+    // QUALITY
     [
-      "Jo clothes maine check kiye unki quality achhi lagi.",
-      "Fabric aur finishing mujhe kaafi pasand aayi.",
-      "Clothes ki quality meri expectations ke according thi.",
-      "Mujhe clothing ki overall quality achhi lagi.",
-      "Items ka fabric quality-wise achha laga.",
-      "Maine jo products dekhe unki finishing achhi thi.",
-      "Quality dekhkar mujhe achha laga.",
-      "Clothes ki quality ne mujhe satisfy kiya."
+      "Clothes ka fabric kaafi achha laga.",
+      "Quality aur finishing dono achhe lage.",
+      "Jo clothes maine check kiye unki quality achhi thi.",
+      "Mujhe kapdon ki overall quality pasand aayi.",
+      "Fabric quality meri expectations ke according thi.",
+      "Clothes ki finishing bhi achhi lagi.",
+      "Quality ke maamle mein experience achha raha.",
+      "Jo items dekhe unki quality kaafi decent lagi."
     ],
 
-    // 2 STAFF
+    // STAFF
     [
-      "Staff ka behaviour kaafi friendly tha.",
-      "Store team ke saath interaction achha raha.",
-      "Staff ne meri queries mein achhi help ki.",
-      "Team ka behaviour polite aur helpful tha.",
-      "Shopping ke time staff ne achhe se assist kiya.",
-      "Mujhe staff ka helpful nature pasand aaya.",
-      "Team ke saath baat karke achha laga.",
-      "Staff ne meri shopping experience ko comfortable banaya."
+      "Staff ka behaviour kaafi achha tha.",
+      "Yahan ke staff friendly aur helpful hain.",
+      "Team ke saath interaction achha raha.",
+      "Staff ne meri queries ka achhe se jawab diya.",
+      "Shopping ke time achhi assistance mili.",
+      "Mujhe staff ka behaviour genuinely achha laga.",
+      "Team kaafi politely baat kar rahi thi.",
+      "Staff ne shopping mein help ki, achha laga."
     ],
 
-    // 3 VARIETY
+    // VARIETY
     [
-      "Yahan different styles aur designs dekhne ko mile.",
-      "Clothes ki variety mujhe kaafi achhi lagi.",
-      "Ek hi store mein itne options explore karna achha laga.",
-      "Different clothing styles available the.",
-      "Mujhe yahan ki variety explore karna pasand aaya.",
-      "Collection mein kaafi different options the.",
-      "Clothing choices ki range achhi lagi.",
-      "Yahan different designs ke options mil gaye."
+      "Yahan clothes ki variety kaafi achhi hai.",
+      "Different designs aur styles dekhne ko mile.",
+      "Ek hi jagah itne options explore karna achha laga.",
+      "Mujhe yahan ki clothing variety pasand aayi.",
+      "Kaafi saare different options available the.",
+      "Styles ki range kaafi interesting lagi.",
+      "Yahan different preferences ke according options mile.",
+      "Variety dekhkar shopping karne mein achha laga."
     ],
 
-    // 4 PRICING
+    // PRICING
     [
       "Mujhe prices reasonable lage.",
-      "Mere budget ke according bhi options available the.",
-      "Pricing meri expectations ke according thi.",
-      "Different price ranges mein options milna achha laga.",
-      "Jo items maine check kiye unki pricing theek lagi.",
-      "Mujhe budget ke according options explore karne ko mile.",
-      "Prices overall mujhe suitable lage.",
-      "Pricing aur available options ka combination achha laga."
+      "Budget ke according bhi achhe options mile.",
+      "Pricing overall kaafi decent lagi.",
+      "Different price ranges mein options available the.",
+      "Jo products check kiye unki pricing theek lagi.",
+      "Prices meri expectations ke according the.",
+      "Mujhe apne budget mein options mil gaye.",
+      "Pricing bhi mujhe achhi lagi."
     ],
 
-    // 5 SUGGESTIONS
+    // SUGGESTIONS
     [
       "Future mein aur new arrivals dekhna pasand karunga.",
-      "Agar aur designs add ho to collection aur interesting ho jayegi.",
-      "Next visit mein aur new styles explore karna chahunga.",
-      "Kuch aur categories mein variety add ho to achha rahega.",
-      "Future mein fresh collections dekhne ka wait rahega.",
-      "Aur new designs add karna ek achha improvement hoga.",
-      "Collection mein aur options dekhna achha rahega.",
-      "Aage aur interesting styles dekhne ko mile to maza aa jayega."
+      "Agar aur designs add ho to aur achha rahega.",
+      "Kuch categories mein aur variety ho sakti hai.",
+      "Next time aur new collections dekhne ko mile to achha lagega.",
+      "Aur fresh styles add karna ek achha idea hoga.",
+      "Thode aur designs dekhne ko mile to maza aa jayega.",
+      "Future mein aur options add hone chahiye.",
+      "More new arrivals dekhne ka wait rahega."
     ]
 
   ]
@@ -171,79 +166,94 @@ const reviewSentences = {
 };
 
 
-// DIFFERENT NATURAL OPENINGS
+// DIFFERENT OPENING LINES
+// No opening repeats until all have been used.
 
 const intros = {
 
   english: [
-    "Visited KEWAL SONS NX recently and had a nice experience.",
-    "I stopped by KEWAL SONS NX recently.",
-    "Had a chance to explore KEWAL SONS NX.",
-    "Recently checked out this store and wanted to share my experience.",
-    "My recent visit to KEWAL SONS NX was quite nice.",
-    "Went shopping at KEWAL SONS NX recently.",
-    "Explored the store recently and found some interesting options.",
-    "Had a nice time checking out KEWAL SONS NX."
+    "Had a chance to visit KEWAL SONS NX.",
+    "Just wanted to share my experience at KEWAL SONS NX.",
+    "Visited KEWAL SONS NX for some shopping.",
+    "Had a nice time exploring KEWAL SONS NX.",
+    "My experience at KEWAL SONS NX was quite nice.",
+    "Stopped by KEWAL SONS NX and checked out the store.",
+    "Really enjoyed exploring this store.",
+    "I recently checked out KEWAL SONS NX.",
+    "Sharing a little feedback about my visit to KEWAL SONS NX.",
+    "Went to KEWAL SONS NX and had a good experience.",
+    "Explored KEWAL SONS NX and found some interesting options.",
+    "Overall, I had a pleasant visit to KEWAL SONS NX."
   ],
 
   hinglish: [
-    "Recently KEWAL SONS NX visit kiya aur experience achha raha.",
-    "Kuch time pehle KEWAL SONS NX gaya tha.",
-    "Recently is store ko explore karne ka chance mila.",
-    "KEWAL SONS NX visit karke apna experience share karna chahta hoon.",
-    "Shopping ke liye recently yahan visit kiya.",
-    "Maine recently KEWAL SONS NX explore kiya.",
-    "Yahan visit karne ka experience kaafi achha raha.",
-    "Recently store check out kiya aur experience share kar raha hoon."
+    "KEWAL SONS NX visit kiya, experience achha raha.",
+    "Yahan shopping karne aaya tha aur achha laga.",
+    "KEWAL SONS NX ke baare mein apna experience share karna chahta hoon.",
+    "Recently yahan visit karne ka chance mila.",
+    "Mujhe yahan aakar achha laga.",
+    "KEWAL SONS NX explore kiya aur experience nice raha.",
+    "Yahan ka shopping experience kaafi achha laga.",
+    "Store visit kiya aur kuch achhe options dekhne ko mile.",
+    "Shopping ke liye yahan aana achha experience raha.",
+    "KEWAL SONS NX mein mera overall experience achha raha.",
+    "Yahan visit karke apna feedback share kar raha hoon.",
+    "Store explore kiya aur mujhe kaafi achha laga."
   ]
 
 };
 
 
-// NATURAL OPTIONAL ENDINGS
+// DIFFERENT ENDINGS
 
 const endings = {
 
   english: [
-    "Overall, it was a nice experience.",
-    "Would consider visiting again.",
-    "Glad I got to explore the store.",
-    "Looking forward to another visit.",
-    "A nice place to explore fashion options.",
-    "Definitely enjoyed my visit.",
-    "It was nice checking out the store."
+    "Would love to visit again.",
+    "Definitely worth exploring.",
+    "Looking forward to my next visit.",
+    "Had a good time here.",
+    "Would be happy to come back.",
+    "Overall, a nice experience.",
+    "Glad I visited."
   ],
 
   hinglish: [
-    "Overall experience achha raha.",
     "Dobara visit karna pasand karunga.",
-    "Store explore karke achha laga.",
+    "Overall experience achha raha.",
     "Next visit ka wait rahega.",
-    "Overall shopping experience nice tha.",
     "Yahan aakar achha laga.",
-    "Ek achha shopping experience raha."
+    "Phir se aana pasand karunga.",
+    "Shopping experience nice raha.",
+    "Overall mujhe achha laga."
   ]
 
 };
 
 
-// RANDOM ITEM WITHOUT IMMEDIATE REPETITION
+// SHUFFLE BAG
+// Prevents opening line repetition until all options are used.
 
-const lastUsed = {};
+const randomBags = {};
 
 function randomItem(array, key) {
 
-  if (array.length <= 1) return array[0];
+  if (!randomBags[key] || randomBags[key].length === 0) {
 
-  let index;
+    randomBags[key] = [...array];
 
-  do {
-    index = Math.floor(Math.random() * array.length);
-  } while (index === lastUsed[key]);
+    for (let i = randomBags[key].length - 1; i > 0; i--) {
 
-  lastUsed[key] = index;
+      const j = Math.floor(Math.random() * (i + 1));
 
-  return array[index];
+      [randomBags[key][i], randomBags[key][j]] =
+        [randomBags[key][j], randomBags[key][i]];
+
+    }
+
+  }
+
+  return randomBags[key].pop();
 
 }
 
@@ -258,6 +268,7 @@ function generateReview() {
       "Please select an experience first.";
 
     return;
+
   }
 
   const language =
@@ -266,6 +277,16 @@ function generateReview() {
   const customerInput =
     document.getElementById("customerInput").value.trim();
 
+  // UNIQUE OPENING
+
+  const intro = randomItem(
+    intros[language],
+    language + "_intros"
+  );
+
+
+  // EXPERIENCE SENTENCES
+
   let sentences = [];
 
   selectedExperiences.forEach(id => {
@@ -273,22 +294,14 @@ function generateReview() {
     sentences.push(
       randomItem(
         reviewSentences[language][id],
-        language + "_category_" + id
+        language + "_experience_" + id
       )
     );
 
   });
 
 
-  // DIFFERENT OPENING EVERY TIME
-
-  const intro = randomItem(
-    intros[language],
-    language + "_intro"
-  );
-
-
-  // RANDOM SENTENCE ORDER
+  // MIX SENTENCE ORDER
 
   for (let i = sentences.length - 1; i > 0; i--) {
 
@@ -300,12 +313,12 @@ function generateReview() {
   }
 
 
-  // BUILD NATURAL REVIEW
+  // BUILD REVIEW
 
   let review = intro + " " + sentences.join(" ");
 
 
-  // CUSTOMER'S OWN DETAILS
+  // CUSTOMER DETAILS
 
   if (customerInput) {
 
@@ -320,7 +333,7 @@ function generateReview() {
 
     review += " " + randomItem(
       endings[language],
-      language + "_ending"
+      language + "_endings"
     );
 
   }
@@ -334,7 +347,7 @@ function generateReview() {
 }
 
 
-// SELECT MULTIPLE OPTIONS
+// MULTIPLE SELECTION
 
 optionButtons.forEach(button => {
 
@@ -425,7 +438,7 @@ function fallbackCopy(text) {
 }
 
 
-// ONE CLICK: COPY + OPEN GOOGLE
+// COPY + OPEN GOOGLE REVIEW
 
 async function copyAndOpenGoogle() {
 
@@ -488,4 +501,3 @@ async function copyAndOpenGoogle() {
   window.location.assign(GOOGLE_REVIEW_URL);
 
 }
-</script>
