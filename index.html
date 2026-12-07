@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>KEWAL SONS NX | Smart Review</title>
 
 <style>
@@ -54,7 +55,7 @@ label {
 
 textarea {
   width: 100%;
-  min-height: 125px;
+  min-height: 120px;
   padding: 13px;
   border: 1px solid #9c8451;
   border-radius: 10px;
@@ -79,11 +80,6 @@ button {
   font-weight: bold;
   font-size: 15px;
   cursor: pointer;
-  transition: 0.2s;
-}
-
-button:active {
-  transform: scale(0.98);
 }
 
 .generate {
@@ -97,8 +93,8 @@ button:active {
 }
 
 .google {
-  background: #ffffff;
-  color: #555555;
+  background: white;
+  color: #555;
 }
 
 .result {
@@ -113,7 +109,7 @@ button:active {
 .review-text {
   color: white;
   margin-top: 12px;
-  line-height: 1.7;
+  line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
@@ -155,7 +151,6 @@ button:active {
 .social-btn svg {
   width: 21px;
   height: 21px;
-  flex-shrink: 0;
 }
 
 .instagram { color: #f5a2c0; }
@@ -192,15 +187,15 @@ FAMILY FASHION STORE<br>
 SMART REVIEW ASSISTANT
 </p>
 
-<label>2. What did you purchase?</label>
+<label>1. What did you purchase?</label>
 
 <textarea id="purchase"
 placeholder="Example: I purchased a kurti and a dress..."></textarea>
 
-<label>3. Share your actual shopping experience</label>
+<label>2. Share your actual shopping experience</label>
 
 <textarea id="experience"
-placeholder="Example: I liked the collection. The staff helped me find the right size..."></textarea>
+placeholder="Example: I liked the collection and the staff helped me..."></textarea>
 
 <button class="generate" onclick="generateReview()">
 Prepare My Review
@@ -238,58 +233,46 @@ Honest feedback is always welcome.
 
 <div class="social-grid">
 
-<!-- INSTAGRAM -->
 <a class="social-btn"
 href="https://www.instagram.com/kewalsonsnx?utm_source=qr&bqrl=cjRwdDR6MGNqdGk4"
 target="_blank">
-
 <svg class="instagram" viewBox="0 0 24 24"
 fill="none" stroke="currentColor" stroke-width="2">
 <rect x="3" y="3" width="18" height="18" rx="5"/>
 <circle cx="12" cy="12" r="4"/>
 <circle cx="18" cy="6" r="1" fill="currentColor"/>
 </svg>
-
 Instagram
 </a>
 
-<!-- FACEBOOK -->
 <a class="social-btn"
 href="https://www.facebook.com/share/p/1DSJaCqA9u/"
 target="_blank">
-
 <svg class="facebook" viewBox="0 0 24 24"
 fill="currentColor">
 <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/>
 </svg>
-
 Facebook
 </a>
 
-<!-- WHATSAPP -->
 <a class="social-btn"
 href="https://wa.me/919825616091"
 target="_blank">
-
 <svg class="whatsapp" viewBox="0 0 24 24"
 fill="none" stroke="currentColor" stroke-width="2">
 <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1-4.2A8.5 8.5 0 1 1 20 11.5Z"/>
 <path d="M9 8.5c.5 3 2 4.5 5 5.5l1-1.5 2 1c-.5 2-2 2.5-4 2-4-1-6-4-6-6 0-1 1-2 2-2z"/>
 </svg>
-
 WhatsApp
 </a>
 
-<!-- UPI -->
 <a class="social-btn"
 href="upi://pay?pa=9825616091@okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
-
 <svg class="upi" viewBox="0 0 24 24"
 fill="none" stroke="currentColor" stroke-width="2">
 <rect x="2" y="5" width="20" height="14" rx="3"/>
 <path d="M2 10h20M7 15h3"/>
 </svg>
-
 UPI Payment
 </a>
 
@@ -303,97 +286,172 @@ POWERED BY SMART CONNECT AI
 
 <script>
 
-// GOOGLE REVIEW LINK
 const GOOGLE_REVIEW_URL =
 "https://search.google.com/local/writereview?placeid=ChIJG-iqUPOEXjkR3PTfymbNM1g";
 
-// HINGLISH CLOSING LINES
-const hinglishLines = [
-"Yeh mera apna shopping experience hai.",
-"Maine apna experience honestly share kiya hai.",
-"Yeh feedback mere personal experience par based hai.",
-"Shopping ke dauran mera experience yahi raha.",
-"Maine jo experience kiya, wahi yahan share kiya hai.",
-"Yeh mere visit ka personal feedback hai.",
-"Main apna real shopping experience share kar raha/rahi hoon.",
-"Yeh meri shopping experience ki honest baat hai.",
-"Mera yeh feedback mere khud ke experience par based hai.",
-"Yeh meri taraf se genuine feedback hai."
-];
-
-// ENGLISH CLOSING LINES
-const englishLines = [
-"This is based on my own shopping experience.",
-"I am sharing my personal shopping experience here.",
-"These are my genuine thoughts about my experience.",
-"This feedback reflects my actual experience.",
-"I have shared my experience in my own words.",
-"These thoughts are based on my personal visit.",
-"This is my honest feedback from the shopping experience.",
-"My comments reflect what I personally experienced.",
-"This is my personal feedback about the experience.",
-"I am sharing what I genuinely experienced."
-];
-
 let currentReview = "";
+let lastClosing = "";
 
-// DETECT LANGUAGE
+// 10 ENGLISH CLOSINGS
+const englishClosings = [
+"It was a pleasant shopping visit.",
+"I am glad I found something I liked.",
+"Thank you for making the visit worthwhile.",
+"I enjoyed exploring the available options.",
+"It was nice to shop here.",
+"I would be happy to share my thoughts about this visit.",
+"The visit left me with a positive impression.",
+"I appreciate the help I received.",
+"It was a nice addition to my shopping day.",
+"I am pleased with what I chose."
+];
+
+// 10 HINGLISH CLOSINGS
+const hinglishClosings = [
+"Yeh shopping mere liye ek achha experience raha.",
+"Mujhe apni pasand ki cheez milne ki khushi hai.",
+"Shopping ka yeh din achhi yaadon ke saath khatam hua.",
+"Yahan aakar achha laga.",
+"Meri shopping kaafi achhe se complete hui.",
+"Mujhe apni choice se khushi hui.",
+"Yeh visit mere liye yaadgar raha.",
+"Apni pasand ki shopping karke achha laga.",
+"Is shopping visit se main khush hoon.",
+"Yeh meri shopping journey ka ek achha hissa raha."
+];
+
+// BASIC SPELLING CORRECTION
+function cleanText(text) {
+
+  let result = text.trim().replace(/\s+/g, " ");
+
+  const corrections = [
+    [/\brealy\b/gi, "really"],
+    [/\bcoletion\b/gi, "collection"],
+    [/\bhelpfull\b/gi, "helpful"],
+    [/\bbhut\b/gi, "bahut"],
+    [/\bachi\b/gi, "achhi"],
+    [/\bachha\b/gi, "achha"],
+    [/\bgud\b/gi, "good"],
+    [/\bthnks\b/gi, "thanks"],
+    [/\bi\b/g, "I"]
+  ];
+
+  corrections.forEach(([pattern, replacement]) => {
+    result = result.replace(pattern, replacement);
+  });
+
+  result = result.replace(/\s+([,.!?])/g, "$1");
+  result = result.replace(/[.]{2,}/g, ".");
+  result = result.replace(/!{2,}/g, "!");
+
+  result = result.charAt(0).toUpperCase() +
+           result.slice(1);
+
+  if (!/[.!?]$/.test(result)) {
+    result += ".";
+  }
+
+  return result;
+}
+
+// LANGUAGE DETECTION
 function detectLanguage(text) {
 
   const hinglishWords = [
     "hai","tha","thi","the","mujhe","maine",
     "mera","meri","bahut","acha","achha",
-    "accha","pasand","kiya","ki","ka",
-    "aur","staff","dukan","dukaan","sundar",
-    "kapde","kapda","collection","mil",
-    "madad","kharida","kharide","yaha",
-    "yahan","wah","ekdum","badiya","sahi",
-    "achhi","acchi","bohot","kaafi"
+    "accha","pasand","kiya","dukaan","kapde",
+    "yahan","badiya","bohot","kaafi","sundar",
+    "liya","kharida","madad","wala","wali",
+    "raha","rahi","nahi","achhi","achhe",
+    "mila","mili","hua","huva"
   ];
 
-  const words = text.toLowerCase().match(/[a-z]+/g) || [];
+  const words =
+    text.toLowerCase().match(/[a-z]+/g) || [];
 
   let score = 0;
 
   words.forEach(word => {
-    if (hinglishWords.includes(word)) {
-      score++;
-    }
+    if (hinglishWords.includes(word)) score++;
   });
 
   return score >= 2 ? "hinglish" : "english";
 }
 
-// PREPARE REVIEW
+// SELECT DIFFERENT CLOSING
+function getClosing(language) {
+
+  const list = language === "hinglish"
+    ? hinglishClosings
+    : englishClosings;
+
+  let available = list.filter(line => line !== lastClosing);
+
+  const selected =
+    available[Math.floor(Math.random() * available.length)];
+
+  lastClosing = selected;
+
+  return selected;
+}
+
+// BUILD REVIEW
 function generateReview() {
 
-  const purchase =
+  const purchaseInput =
     document.getElementById("purchase").value.trim();
 
-  const experience =
+  const experienceInput =
     document.getElementById("experience").value.trim();
 
-  if (!purchase || !experience) {
-    alert("Please fill both purchase and shopping experience.");
+  if (!purchaseInput || !experienceInput) {
+    alert("Please fill both questions.");
     return;
   }
 
-  const combinedText = purchase + " " + experience;
+  const language = detectLanguage(
+    purchaseInput + " " + experienceInput
+  );
 
-  const language = detectLanguage(combinedText);
+  const purchase = cleanText(purchaseInput);
+  const experience = cleanText(experienceInput);
 
-  const lines = language === "hinglish"
-    ? hinglishLines
-    : englishLines;
+  let paragraph = "";
 
-  const randomIndex =
-    Math.floor(Math.random() * lines.length);
+  if (language === "hinglish") {
 
-  const closingLine = lines[randomIndex];
+    const item = purchase
+      .replace(/[.!?]+$/, "")
+      .replace(/^(maine|i purchased|i bought)\s+/i, "");
 
-  // ONE CONTINUOUS LINE
+    paragraph =
+      "Maine Kewal Sons NX se " +
+      item.toLowerCase() +
+      " purchase ki. " +
+      experience;
+
+  } else {
+
+    const item = purchase
+      .replace(/[.!?]+$/, "")
+      .replace(/^(I purchased|I bought|I got)\s+/i, "");
+
+    paragraph =
+      "I purchased " +
+      item.charAt(0).toLowerCase() +
+      item.slice(1) +
+      " from Kewal Sons NX. " +
+      experience;
+
+  }
+
+  const closing = getClosing(language);
+
   currentReview =
-    purchase + ". " + experience + " " + closingLine;
+    paragraph.replace(/\s+/g, " ").trim() +
+    " " + closing;
 
   document.getElementById("reviewText").textContent =
     currentReview;
@@ -402,7 +460,7 @@ function generateReview() {
     "block";
 
   document.getElementById("status").textContent =
-    "Please check that every sentence reflects your real experience.";
+    "Please read and verify your review before posting.";
 
 }
 
@@ -426,27 +484,20 @@ async function copyReview() {
     const temp = document.createElement("textarea");
 
     temp.value = currentReview;
-
     document.body.appendChild(temp);
-
     temp.select();
-
     document.execCommand("copy");
-
     temp.remove();
 
     document.getElementById("status").textContent =
       "Review copied successfully!";
 
   }
-
 }
 
 // GOOGLE REVIEW
 function openGoogleReview() {
-
   window.open(GOOGLE_REVIEW_URL, "_blank");
-
 }
 
 </script>
