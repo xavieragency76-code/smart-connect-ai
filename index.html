@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>KEWAL SONS NX | Smart Review</title>
 
 <style>
@@ -15,325 +16,191 @@
 body {
   font-family: Arial, sans-serif;
   min-height: 100vh;
-  padding: 22px 13px;
-  color: #f5f0ff;
-  background:
-    radial-gradient(circle at 10% 5%, #48316d 0%, transparent 35%),
-    radial-gradient(circle at 90% 90%, #173b58 0%, transparent 35%),
-    linear-gradient(135deg, #090d1b, #17152e, #101d30);
+  padding: 22px;
+  background: linear-gradient(135deg,#090b20,#211344,#101a35);
+  color: white;
 }
 
 .container {
-  max-width: 450px;
+  max-width: 480px;
   margin: auto;
-  overflow: hidden;
-  border-radius: 25px;
-  background: #15182b;
-  border: 1px solid #51436d;
-  box-shadow: 0 20px 60px #0008;
+  padding: 25px;
+  border: 1px solid #b99b55;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.07);
+  box-shadow: 0 10px 40px #0008;
 }
 
-.hero {
-  position: relative;
-  overflow: hidden;
+h1 {
   text-align: center;
-  padding: 34px 18px 29px;
-  color: #fff;
-  background: linear-gradient(135deg, #30204c, #111b35);
+  color: #e9c879;
+  font-size: 27px;
 }
 
-.hero::before {
-  content: "✦  ✧  ✦  ✧  ✦";
+.subtitle {
+  text-align: center;
+  color: #ddd;
+  margin: 8px 0 22px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+label {
   display: block;
-  color: #e8c77e;
-  letter-spacing: 8px;
-  font-size: 15px;
-  margin-bottom: 17px;
-}
-
-.hero::after {
-  content: "👗";
-  position: absolute;
-  right: -8px;
-  bottom: -25px;
-  font-size: 115px;
-  opacity: .10;
-  transform: rotate(-15deg);
-}
-
-.shop-name {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  position: relative;
-  z-index: 1;
-}
-
-.shop-tag {
-  color: #e8c77e;
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-top: 10px;
-}
-
-.hero-line {
-  width: 65px;
-  height: 2px;
-  margin: 18px auto 0;
-  background: linear-gradient(90deg, transparent, #e8c77e, transparent);
-}
-
-.fashion-section {
-  padding: 25px 12px;
-  text-align: center;
-  background: linear-gradient(135deg, #25213e, #182d42);
-  border-bottom: 1px solid #4d4567;
-}
-
-.fashion-icons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  font-size: 43px;
-}
-
-.fashion-icons span:nth-child(2) {
-  font-size: 54px;
-}
-
-.fashion-caption {
-  margin-top: 14px;
-  color: #e9d9b4;
-  font-size: 11px;
+  margin: 17px 0 8px;
+  color: #f1d58d;
   font-weight: bold;
-  letter-spacing: 2px;
-  line-height: 1.9;
+  font-size: 14px;
 }
 
-.fashion-badge {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 8px 16px;
-  border: 1px solid #c7a45d;
-  border-radius: 30px;
-  color: #f1d28b;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.content {
-  padding: 25px 19px;
-}
-
-.heading {
-  text-align: center;
-  color: #f1d28b;
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-.subheading {
-  text-align: center;
-  color: #b5b2c9;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-bottom: 25px;
-}
-
-h3 {
-  font-size: 15px;
-  color: #e8c77e;
-  margin-bottom: 13px;
-}
-
-.options {
-  display: grid;
-  gap: 10px;
-}
-
-.option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+select, textarea {
   width: 100%;
-  padding: 15px;
-  border-radius: 13px;
-  border: 1px solid #45415e;
-  background: #20233a;
-  color: #f5f0ff;
-  font-size: 13px;
-  text-align: left;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.option:hover,
-.option.selected {
-  background: #342b50;
-  border-color: #d3ad67;
-}
-
-.option.selected {
-  box-shadow: 0 0 0 1px #d3ad67;
-}
-
-.option-icon {
-  font-size: 22px;
-}
-
-.checkmark {
-  margin-left: auto;
-  color: #e8c77e;
-  display: none;
-  font-size: 17px;
-}
-
-.option.selected .checkmark {
-  display: block;
-}
-
-.review-box {
-  display: none;
-  margin-top: 23px;
-  padding-top: 20px;
-  border-top: 1px solid #45415e;
-}
-
-.input-label {
-  display: block;
-  margin: 14px 0 8px;
-  color: #e8c77e;
-  font-size: 13px;
-  font-weight: bold;
+  padding: 13px;
+  border: 1px solid #9c8451;
+  border-radius: 10px;
+  background: #15172e;
+  color: white;
+  font-size: 15px;
+  outline: none;
 }
 
 textarea {
-  width: 100%;
-  min-height: 85px;
+  min-height: 110px;
   resize: vertical;
-  padding: 13px;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
   line-height: 1.6;
-  color: #fff;
-  background: #20233a;
-  border: 1px solid #51496b;
-  border-radius: 12px;
-  outline-color: #d3ad67;
 }
 
 textarea::placeholder {
-  color: #9995ad;
+  color: #aaa;
 }
 
-.review-text {
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid #62527d;
-  background: #20233a;
-  color: #f5f0ff;
-  font-size: 12px;
-  line-height: 1.9;
-  min-height: 85px;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.note {
-  font-size: 10px;
-  color: #aaa5bb;
-  line-height: 1.7;
-  margin-top: 9px;
-}
-
-.language-select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 11px;
-  border: 1px solid #51496b;
-  background: #20233a;
-  color: white;
-  font-size: 13px;
-  margin-bottom: 10px;
-}
-
-.btn {
+button {
   width: 100%;
   padding: 14px;
-  margin-top: 11px;
   border: none;
-  border-radius: 11px;
-  font-size: 13px;
+  border-radius: 10px;
+  margin-top: 13px;
   font-weight: bold;
+  font-size: 15px;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
-.generate-btn,
-.google-btn {
-  color: #17152b;
-  background: linear-gradient(135deg, #f2d58e, #c69b51);
+button:active {
+  transform: scale(0.98);
 }
 
-.btn:active {
-  transform: scale(.98);
+.generate {
+  background: linear-gradient(90deg,#b58b39,#f3d58c);
+  color: #171020;
 }
 
-.social {
-  padding-top: 22px;
-  margin-top: 27px;
-  border-top: 1px solid #45415e;
+.copy {
+  background: #333b70;
+  color: white;
 }
 
-.social-title {
+.google {
+  background: white;
+  color: #222;
+}
+
+.result {
+  display: none;
+  background: #10152b;
+  border: 1px solid #b99b55;
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 20px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status {
   text-align: center;
-  color: #f1d28b;
-  font-size: 17px;
-  margin-bottom: 14px;
+  font-size: 13px;
+  margin-top: 10px;
+  color: #e9c879;
+}
+
+.section-title {
+  color: #e9c879;
+  text-align: center;
+  margin: 28px 0 14px;
+  font-size: 19px;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
 }
 
 .social-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 9px;
   text-decoration: none;
-  color: #f5f0ff;
-  background: #20233a;
-  border: 1px solid #51496b;
-  border-radius: 11px;
-  padding: 14px;
-  margin-top: 10px;
-  font-size: 13px;
+  color: white;
+  padding: 13px 8px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: bold;
-  transition: .2s;
+  background: #202944;
+  border: 1px solid #9c8451;
+  transition: 0.2s;
 }
 
 .social-btn:hover {
-  background: #302b4b;
-  border-color: #d3ad67;
+  background: #343d70;
 }
 
 .social-btn svg {
-  width: 23px;
-  height: 23px;
+  width: 21px;
+  height: 21px;
   flex-shrink: 0;
+}
+
+.instagram {
+  color: #f5a2c0;
+}
+
+.facebook {
+  color: #75aaff;
+}
+
+.whatsapp {
+  color: #55e68c;
+}
+
+.upi {
+  color: #e9c879;
+}
+
+.maps {
+  margin-top: 11px;
+  width: 100%;
+  color: #ff8b8b;
+}
+
+.note {
+  color: #c9c9d6;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+  text-align: center;
 }
 
 .footer {
   text-align: center;
-  padding: 21px 15px;
-  color: #aaa5bb;
-  background: #101426;
-  font-size: 10px;
-  line-height: 1.8;
+  color: #d4b96e;
+  margin-top: 23px;
+  font-size: 12px;
+  letter-spacing: 1px;
 }
 
-.footer strong {
-  color: #e8c77e;
-}
 </style>
 </head>
 
@@ -341,203 +208,136 @@ textarea::placeholder {
 
 <div class="container">
 
-<header class="hero">
-  <div class="shop-name">KEWAL SONS NX</div>
-  <div class="shop-tag">FAMILY FASHION STORE</div>
-  <div class="hero-line"></div>
-</header>
+<h1>KEWAL SONS NX</h1>
 
-<section class="fashion-section">
-  <div class="fashion-icons">
-    <span>👗</span>
-    <span>🛍️</span>
-    <span>👔</span>
-  </div>
+<p class="subtitle">
+FAMILY FASHION STORE<br>
+SMART REVIEW ASSISTANT
+</p>
 
-  <div class="fashion-caption">
-    FASHION FOR EVERY GENERATION<br>
-    STYLE • QUALITY • COMFORT
-  </div>
+<label>1. Select Language</label>
 
-  <div class="fashion-badge">
-    ✦ YOUR STYLE, OUR PASSION ✦
-  </div>
-</section>
+<select id="language">
+  <option value="english">English</option>
+  <option value="hinglish">Hinglish</option>
+</select>
 
-<main class="content">
+<label>2. What did you purchase?</label>
 
-  <h1 class="heading">Thank You For Visiting!</h1>
+<textarea id="purchase"
+placeholder="Example: I purchased a kurti and a dress..."></textarea>
 
-  <p class="subheading">
-    Your shopping experience matters to us.<br>
-    Share your honest feedback with us.
-  </p>
+<label>3. Share your actual shopping experience</label>
 
-  <h3>What did you experience today?</h3>
+<textarea id="experience"
+placeholder="Example: I liked the collection. The staff helped me find the right size..."></textarea>
 
-  <p class="note" style="margin-bottom:12px">
-    You can select more than one option.
-  </p>
+<button class="generate" onclick="generateReview()">
+Prepare My Review
+</button>
 
-  <div class="options" id="options">
+<div class="result" id="result">
 
-    <button class="option" type="button" data-id="0">
-      <span class="option-icon">✨</span>
-      Excellent Collection
-      <span class="checkmark">✓</span>
-    </button>
+  <strong style="color:#e9c879">
+    YOUR REVIEW DRAFT
+  </strong>
 
-    <button class="option" type="button" data-id="1">
-      <span class="option-icon">👗</span>
-      Clothing Quality
-      <span class="checkmark">✓</span>
-    </button>
+  <p id="reviewText" style="margin-top:12px"></p>
 
-    <button class="option" type="button" data-id="2">
-      <span class="option-icon">😊</span>
-      Staff Behaviour
-      <span class="checkmark">✓</span>
-    </button>
+  <button class="copy" onclick="copyReview()">
+    Copy Review
+  </button>
 
-    <button class="option" type="button" data-id="3">
-      <span class="option-icon">🛍️</span>
-      Variety of Clothes
-      <span class="checkmark">✓</span>
-    </button>
+</div>
 
-    <button class="option" type="button" data-id="4">
-      <span class="option-icon">💰</span>
-      Pricing & Value
-      <span class="checkmark">✓</span>
-    </button>
+<button class="google" onclick="openGoogleReview()">
+  Continue to Google Reviews
+</button>
 
-    <button class="option" type="button" data-id="5">
-      <span class="option-icon">💬</span>
-      Suggestions for Improvement
-      <span class="checkmark">✓</span>
-    </button>
+<p class="status" id="status"></p>
 
-  </div>
+<p class="note">
+Please share your genuine shopping experience.
+Check and edit your review before posting.
+Honest feedback is always welcome.
+</p>
 
-  <section class="review-box" id="reviewBox">
+<hr style="border:0;border-top:1px solid #9c8451;margin-top:25px;">
 
-    <h3>✨ AI Review Generator</h3>
+<h2 class="section-title">Connect With Us</h2>
 
-    <p class="note">
-      Short and natural review suggestions.
-    </p>
+<div class="social-grid">
 
-    <label class="input-label" for="language">
-      Select Review Language
-    </label>
+  <!-- INSTAGRAM -->
+  <a class="social-btn" href="https://www.instagram.com/kewalsonsnx?utm_source=qr&bqrl=cjRwdDR6MGNqdGk4"
+  target="_blank">
 
-    <select id="language" class="language-select">
-      <option value="english">English</option>
-      <option value="hinglish">Hinglish</option>
-    </select>
+    <svg class="instagram" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="18" cy="6" r="1" fill="currentColor"/>
+    </svg>
 
-    <label class="input-label" for="customerInput">
-      Add Your Own Details (Optional)
-    </label>
+    Instagram
+  </a>
 
-    <textarea id="customerInput"
-      placeholder="Write about your actual shopping experience..."></textarea>
+  <!-- FACEBOOK -->
+  <a class="social-btn" href="https://www.facebook.com/share/p/1DSJaCqA9u/"
+  target="_blank">
 
-    <button class="btn generate-btn" type="button"
-      onclick="generateReview()">
-      ✨ Generate Another Review
-    </button>
+    <svg class="facebook" viewBox="0 0 24 24"
+    fill="currentColor">
+      <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/>
+    </svg>
 
-    <h3 style="margin-top:20px">Your Review</h3>
+    Facebook
+  </a>
 
-    <div class="review-text" id="reviewText"
-      contenteditable="true"
-      aria-label="Editable review draft">Select an experience to generate your review.</div>
+  <!-- WHATSAPP -->
+  <a class="social-btn" href="https://wa.me/919825616091"
+  target="_blank">
 
-    <p class="note">
-      Please check and edit the review to match your real experience before posting.
-    </p>
+    <svg class="whatsapp" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1-4.2A8.5 8.5 0 1 1 20 11.5Z"/>
+      <path d="M9 8.5c.5 3 2 4.5 5 5.5l1-1.5 2 1c-.5 2-2 2.5-4 2-4-1-6-4-6-6 0-1 1-2 2-2z"/>
+    </svg>
 
-    <button class="btn google-btn" type="button"
-      onclick="copyAndOpenGoogle()">
-      📋 Copy Review & Continue to Google ⭐
-    </button>
+    WhatsApp
+  </a>
 
-    <p class="note" id="copyStatus"></p>
+  <!-- UPI -->
+  <a class="social-btn" href="upi://pay?pa=9825616091@okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
 
-  </section>
+    <svg class="upi" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="5" width="20" height="14" rx="3"/>
+      <path d="M2 10h20M7 15h3"/>
+    </svg>
 
-  <section class="social">
+    UPI Payment
+  </a>
 
-    <h2 class="social-title">Stay Connected With Us</h2>
+</div>
 
-    <a class="social-btn"
-      href="https://www.instagram.com/kewalsonsnx?utm_source=qr&bqrl=cjRwdDR6MGNqdGk4"
-      target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="#E1306C" stroke-width="2">
-        <rect x="3" y="3" width="18" height="18" rx="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="18" cy="6" r="1" fill="#E1306C"/>
-      </svg>
-      Follow us on Instagram
-    </a>
+<!-- GOOGLE MAPS -->
+<a class="social-btn maps"
+href="https://www.google.com/maps/place/?q=place_id:ChIJG-iqUPOEXjkR3PTfymbNM1g"
+target="_blank">
 
-    <a class="social-btn"
-      href="https://www.facebook.com/share/p/1DSJaCqA9u/"
-      target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24">
-        <path fill="#1877F2"
-          d="M13.5 21v-8h2.8l.4-3h-3.2V8.1
-          c0-.9.3-1.5 1.6-1.5h1.7V4
-          c-.3 0-1.3-.1-2.5-.1
-          -2.5 0-4.2 1.5-4.2 4.3V10
-          H7.5v3h2.6v8z"/>
-      </svg>
-      Follow us on Facebook
-    </a>
+  <svg viewBox="0 0 24 24" width="22" height="22"
+  fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="2.5"/>
+  </svg>
 
-    <a class="social-btn"
-      href="https://wa.me/919825616091"
-      target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24">
-        <path fill="#25D366"
-          d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3
-          A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1
-          l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6
-          c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1
-          c-.2.2-.7.8-.9.9-.2.2-.3.2-.6.1
-          -.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.3-1.7
-          -.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5
-          .1-.2 0-.4 0-.5s-.6-1.4-.8-1.9
-          -.2-.5-.4-.4h-.5c-.2 0-.5.1-.7.3
-          -.2.2-.9.9-.9 2.1s.9 2.4 1 2.6
-          c.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7
-          3.1.7.5-.1 1.5-.6 1.7-1.2
-          .2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>
-      </svg>
-      Contact us on WhatsApp
-    </a>
+  Google Maps
+</a>
 
-    <a class="social-btn"
-      href="upi://pay?pa=9825616091%40okbizaxis&pn=Kewal%20Sons%20Nx&cu=INR">
-      <svg viewBox="0 0 24 24">
-        <path fill="#26835E"
-          d="M12 2L4 13h6l-1 9 11-13h-7z"/>
-      </svg>
-      Pay Now • UPI Payment
-    </a>
-
-  </section>
-
-</main>
-
-<footer class="footer">
-  <strong>KEWAL SONS NX</strong><br>
-  Thank You For Shopping With Us
-  <br><br>
-  Powered by Smart Connect AI
-</footer>
+<div class="footer">
+POWERED BY SMART CONNECT AI
+</div>
 
 </div>
 
@@ -546,612 +346,84 @@ textarea::placeholder {
 const GOOGLE_REVIEW_URL =
 "https://search.google.com/local/writereview?placeid=ChIJG-iqUPOEXjkR3PTfymbNM1g";
 
-let selectedExperiences = [];
-let previousReview = "";
-
-const optionButtons = document.querySelectorAll(".option");
-
-/* ==================================
-   REVIEW TEMPLATES
-   ================================== */
-
-const reviews = {
-
-english: [
-
-[
-"Really liked the collection here.",
-"Some lovely designs caught my eye.",
-"Found some nice styles to explore.",
-"The collection was quite impressive.",
-"Enjoyed browsing the available outfits.",
-"Quite a nice range of designs.",
-"Found some styles worth checking out.",
-"Really enjoyed exploring the collection.",
-"Nice designs and good options.",
-"The outfits had some interesting styles.",
-"Liked the overall collection.",
-"Some great fashion choices here.",
-"Found the selection quite appealing.",
-"Enjoyed checking out the latest styles.",
-"Nice collection with interesting options.",
-"The designs were worth exploring.",
-"Found some outfits I really liked.",
-"Good options to browse through.",
-"The collection had some attractive styles.",
-"Had a nice time exploring the outfits."
-],
-
-[
-"The fabric quality felt really good.",
-"Liked the material and finishing.",
-"The clothes felt comfortable.",
-"The quality looked quite good.",
-"Really liked the clothing quality.",
-"The finishing was nice.",
-"The material felt pleasant.",
-"Good quality in the pieces I checked.",
-"The fabric was nice to explore.",
-"Liked the overall quality.",
-"The clothes looked well finished.",
-"Quality was satisfying.",
-"The material felt good to me.",
-"Nice fabric and finishing.",
-"The clothing quality was impressive.",
-"Found the material quite comfortable.",
-"The pieces looked nicely made.",
-"Good quality in the outfits I checked.",
-"Liked the fabric of the clothes.",
-"The finishing caught my attention."
-],
-
-[
-"The staff were polite and helpful.",
-"Really appreciated the team's assistance.",
-"Had a pleasant interaction with the staff.",
-"The team was friendly and welcoming.",
-"Staff behaviour was quite nice.",
-"Received helpful assistance during my visit.",
-"The staff were cooperative.",
-"Liked the friendly service.",
-"The team answered my questions nicely.",
-"Staff made browsing comfortable.",
-"Had a good interaction with the team.",
-"The staff were approachable.",
-"Appreciated the polite behaviour.",
-"The team was helpful throughout.",
-"Nice and friendly staff.",
-"Received good guidance from the team.",
-"The staff communicated nicely.",
-"Enjoyed the helpful service.",
-"The team was welcoming.",
-"Good customer service experience."
-],
-
-[
-"Liked the variety of clothes available.",
-"Quite a few styles to explore.",
-"Good variety of clothing options.",
-"Different styles were available.",
-"Enjoyed exploring the clothing range.",
-"Found plenty of interesting choices.",
-"The variety was nice.",
-"Good selection of different outfits.",
-"Liked the range of styles.",
-"Many options worth checking out.",
-"The clothing range was impressive.",
-"Nice variety for different tastes.",
-"Enjoyed browsing the different styles.",
-"Found the selection interesting.",
-"Different clothing choices were available.",
-"The variety made browsing enjoyable.",
-"Good range of fashion options.",
-"Quite a nice clothing selection.",
-"Liked the available styles.",
-"Interesting variety of outfits."
-],
-
-[
-"Prices seemed reasonable to me.",
-"Found options that suited my budget.",
-"Liked the available price range.",
-"The pricing felt quite fair.",
-"Good options at reasonable prices.",
-"Found the prices comfortable.",
-"The pricing was worth considering.",
-"Nice choices for different budgets.",
-"Value seemed good for the items checked.",
-"Liked the balance of price and quality.",
-"Prices looked reasonable.",
-"Found some budget-friendly options.",
-"The available prices seemed fair.",
-"Good value in the options I explored.",
-"Pricing was comfortable for my budget.",
-"Some nice options at fair prices.",
-"Liked the overall pricing.",
-"Found suitable options within my budget.",
-"Different price ranges were available.",
-"Reasonable choices to explore."
-],
-
-[
-"Would love to see more new arrivals.",
-"More fresh designs would be nice.",
-"Some additional styles would be great.",
-"Would like more options in future.",
-"New collections would be interesting.",
-"More designs could be a nice addition.",
-"Would enjoy seeing more variety.",
-"Some extra choices would be helpful.",
-"Fresh arrivals would be great.",
-"More styles would make browsing better.",
-"Would love more seasonal collections.",
-"Additional designs would be welcome.",
-"More options in some categories would help.",
-"Looking forward to seeing new styles.",
-"Some fresh fashion choices would be nice.",
-"Would like to explore more designs next time.",
-"More variety could improve the experience.",
-"New arrivals would be worth checking out.",
-"Would appreciate more clothing options.",
-"Hope to see more styles in future."
-]
-
-],
-
-hinglish: [
-
-[
-"Yahan ki collection kaafi achhi lagi.",
-"Kuch designs ne mera attention attract kiya.",
-"Achhe styles explore karne ko mile.",
-"Collection kaafi impressive lagi.",
-"Outfits browse karke achha laga.",
-"Designs ki range kaafi nice thi.",
-"Kuch styles check karne layak the.",
-"Collection explore karna achha raha.",
-"Nice designs aur achhe options the.",
-"Outfits ke styles interesting lage.",
-"Overall collection pasand aayi.",
-"Fashion ke kaafi achhe choices the.",
-"Selection mujhe kaafi appealing lagi.",
-"Latest styles check karna achha laga.",
-"Collection mein interesting options the.",
-"Designs explore karne layak the.",
-"Kuch outfits mujhe kaafi pasand aaye.",
-"Browse karne ke liye achhe options the.",
-"Collection mein attractive styles the.",
-"Outfits explore karke achha experience raha."
-],
-
-[
-"Fabric quality mujhe kaafi achhi lagi.",
-"Material aur finishing pasand aayi.",
-"Clothes comfortable lage.",
-"Quality kaafi achhi lagi.",
-"Clothing quality mujhe pasand aayi.",
-"Finishing achhi thi.",
-"Material ka feel nice tha.",
-"Jo pieces check kiye unki quality achhi thi.",
-"Fabric kaafi achha laga.",
-"Overall quality satisfying thi.",
-"Clothes ki finishing achhi lagi.",
-"Quality ko lekar experience achha raha.",
-"Material mujhe comfortable laga.",
-"Fabric aur finishing dono achhe the.",
-"Clothing quality impressive lagi.",
-"Material kaafi comfortable laga.",
-"Pieces nicely made lage.",
-"Outfits ki quality achhi lagi.",
-"Clothes ka fabric pasand aaya.",
-"Finishing kaafi achhi lagi."
-],
-
-[
-"Staff ka behaviour polite aur helpful tha.",
-"Team ki assistance achhi lagi.",
-"Staff ke saath interaction pleasant raha.",
-"Team friendly aur welcoming thi.",
-"Staff ka behaviour kaafi nice tha.",
-"Visit ke time achhi help mili.",
-"Staff cooperative tha.",
-"Friendly service achhi lagi.",
-"Team ne questions ka achhe se jawab diya.",
-"Staff ne browsing comfortable banayi.",
-"Team ke saath experience achha raha.",
-"Staff approachable laga.",
-"Polite behaviour appreciate kiya.",
-"Team ne achhi help ki.",
-"Staff kaafi friendly tha.",
-"Team se achhi guidance mili.",
-"Staff ne nicely communicate kiya.",
-"Helpful service achhi lagi.",
-"Team welcoming thi.",
-"Customer service ka experience achha raha."
-],
-
-[
-"Yahan clothes ki variety achhi lagi.",
-"Kaafi different styles explore kiye.",
-"Clothing options ki variety achhi thi.",
-"Different styles available the.",
-"Clothing range explore karna achha laga.",
-"Kaafi interesting choices mili.",
-"Variety mujhe achhi lagi.",
-"Different outfits ka achha selection tha.",
-"Styles ki range pasand aayi.",
-"Check karne ke liye kaafi options the.",
-"Clothing range impressive thi.",
-"Different tastes ke liye choices thi.",
-"Different styles browse karna achha laga.",
-"Selection interesting thi.",
-"Clothing ki different choices thi.",
-"Variety ki wajah se browsing achhi rahi.",
-"Fashion options ki range achhi thi.",
-"Clothes ka selection kaafi nice tha.",
-"Available styles pasand aaye.",
-"Outfits ki variety interesting thi."
-],
-
-[
-"Prices mujhe reasonable lage.",
-"Mere budget ke according options mile.",
-"Available price range achhi lagi.",
-"Pricing kaafi fair lagi.",
-"Reasonable prices par achhe options the.",
-"Prices comfortable lage.",
-"Pricing consider karne layak thi.",
-"Different budgets ke liye choices thi.",
-"Items ki value achhi lagi.",
-"Price aur quality ka balance pasand aaya.",
-"Prices reasonable the.",
-"Budget-friendly options mile.",
-"Available prices fair lage.",
-"Achhi pricing par options mile.",
-"Pricing mere budget ke according thi.",
-"Fair prices par nice choices thi.",
-"Overall pricing achhi lagi.",
-"Budget mein suitable options mile.",
-"Different price ranges available thi.",
-"Reasonable options explore karne ko mile."
-],
-
-[
-"Future mein aur new arrivals dekhna achha rahega.",
-"Aur fresh designs add hone chahiye.",
-"Kuch extra styles achhe rahenge.",
-"Future mein aur options dekhna chahunga.",
-"New collections interesting rahengi.",
-"Aur designs add karna nice rahega.",
-"More variety dekhna pasand karunga.",
-"Kuch extra choices helpful rahengi.",
-"Fresh arrivals achhe rahenge.",
-"Aur styles se browsing better hogi.",
-"Seasonal collections achhi rahengi.",
-"Additional designs welcome rahenge.",
-"More variety dekhna achha rahega.",
-"New styles ka wait rahega.",
-"Fresh fashion choices achhi rahengi.",
-"Next visit par aur designs explore karna chahunga.",
-"More options se experience aur better hoga.",
-"New arrivals check karna pasand karunga.",
-"Aur clothing options helpful rahenge.",
-"Future mein aur styles dekhne ki expectation hai."
-]
-
-]
-
-};
-
-/* ==================================
-   OPTION SELECTION
-================================== */
-
-optionButtons.forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const id = Number(button.dataset.id);
-
-    if (selectedExperiences.includes(id)) {
-
-      selectedExperiences =
-        selectedExperiences.filter(x => x !== id);
-
-      button.classList.remove("selected");
-
-    } else {
-
-      selectedExperiences.push(id);
-      button.classList.add("selected");
-
-    }
-
-    const reviewBox = document.getElementById("reviewBox");
-
-    reviewBox.style.display =
-      selectedExperiences.length > 0 ? "block" : "none";
-
-    if (selectedExperiences.length > 0) {
-      generateReview();
-    }
-
-  });
-
-});
-
-/* RANDOM ITEM */
-
-function randomItem(array) {
-  return array[Math.floor(Math.random() * array.length)];
-}
-
-/* SHUFFLE ARRAY */
-
-function shuffleArray(array) {
-
-  const shuffled = [...array];
-
-  for (let i = shuffled.length - 1; i > 0; i--) {
-
-    const j = Math.floor(Math.random() * (i + 1));
-
-    [shuffled[i], shuffled[j]] =
-      [shuffled[j], shuffled[i]];
-
-  }
-
-  return shuffled;
-}
-
-/* REMOVE FINAL DOT */
-
-function cleanSentence(sentence) {
-  return sentence.trim().replace(/[.!?]+$/, "");
-}
-
-/* ==========================================
-   NEW REVIEW GENERATOR
-
-   1 OPTION = 3 OR 4 SENTENCES
-   MULTIPLE OPTIONS = COMBINED REVIEW
-   ONE PARAGRAPH ONLY
-   ========================================== */
+let currentReview = "";
 
 function generateReview() {
 
   const language =
     document.getElementById("language").value;
 
-  const custom =
-    document.getElementById("customerInput")
-    .value.trim().replace(/\s+/g, " ");
+  const purchase =
+    document.getElementById("purchase").value.trim();
 
-  if (selectedExperiences.length === 0) {
-    alert("Please select at least one experience.");
+  const experience =
+    document.getElementById("experience").value.trim();
+
+  if (!purchase || !experience) {
+    alert("Please enter your purchase and actual experience.");
     return;
   }
 
-  const templates = reviews[language];
+  let intro;
 
-  // Randomly choose 3 or 4 sentences.
-  const sentenceCount = Math.random() < 0.5 ? 3 : 4;
-
-  // Get all selected categories.
-  const categories = shuffleArray(selectedExperiences);
-
-  // Create sentence groups.
-  const groups = Array.from(
-    { length: sentenceCount },
-    () => []
-  );
-
-  /*
-    Distribute all selected categories
-    across 3 or 4 sentences.
-
-    If multiple options are selected,
-    two categories can be combined
-    into one sentence using a semicolon.
-  */
-
-  categories.forEach((category, index) => {
-
-    const groupIndex = index % sentenceCount;
-
-    groups[groupIndex].push(category);
-
-  });
-
-  // If fewer categories than sentences,
-  // fill remaining sentences with selected categories.
-  while (groups.some(group => group.length === 0)) {
-
-    const emptyIndex = groups.findIndex(
-      group => group.length === 0
-    );
-
-    const category = randomItem(categories);
-
-    groups[emptyIndex].push(category);
-
+  if (language === "english") {
+    intro =
+      "I recently visited Kewal Sons NX and purchased " +
+      purchase + ".";
+  } else {
+    intro =
+      "Maine recently Kewal Sons NX visit kiya aur " +
+      purchase + " purchase kiya.";
   }
 
-  // Generate sentences.
-  let sentences = groups.map(group => {
-
-    const parts = group.map(category => {
-
-      return cleanSentence(
-        randomItem(templates[category])
-      );
-
-    });
-
-    // Combine multiple selected experiences naturally.
-    return parts.join("; ");
-
-  });
-
-  // Add customer's own actual details.
-  if (custom) {
-
-    const customSentence =
-      cleanSentence(custom);
-
-    // Include customer detail without exceeding 4 sentences.
-    if (sentences.length === 3) {
-
-      sentences.push(customSentence);
-
-    } else {
-
-      sentences[3] += "; " + customSentence;
-
-    }
-
-  }
-
-  // Join everything into ONE paragraph.
-  let result = sentences.join(". ") + ".";
-
-  // Avoid generating the exact same review twice.
-  if (result === previousReview) {
-
-    result = generateDifferentReview(
-      templates,
-      categories,
-      sentenceCount,
-      custom
-    );
-
-  }
-
-  previousReview = result;
+  currentReview = intro + "\n\n" + experience;
 
   document.getElementById("reviewText").textContent =
-    result;
+    currentReview;
 
-  document.getElementById("copyStatus").textContent = "";
+  document.getElementById("result").style.display = "block";
 
-}
-
-/* GENERATE A DIFFERENT REVIEW */
-
-function generateDifferentReview(
-  templates,
-  categories,
-  sentenceCount,
-  custom
-) {
-
-  let sentences = [];
-
-  for (let i = 0; i < sentenceCount; i++) {
-
-    const category =
-      categories[i % categories.length];
-
-    let sentence = cleanSentence(
-      randomItem(templates[category])
-    );
-
-    // Sometimes combine another selected experience.
-    if (categories.length > 1 && Math.random() < 0.7) {
-
-      const otherCategory =
-        categories[(i + 1) % categories.length];
-
-      const extra = cleanSentence(
-        randomItem(templates[otherCategory])
-      );
-
-      sentence += "; " +
-        extra.charAt(0).toLowerCase() +
-        extra.slice(1);
-
-    }
-
-    sentences.push(sentence);
-
-  }
-
-  if (custom) {
-
-    const detail = cleanSentence(custom);
-
-    if (sentences.length === 3) {
-      sentences.push(detail);
-    } else {
-      sentences[3] += "; " + detail;
-    }
-
-  }
-
-  return sentences.join(". ") + ".";
+  document.getElementById("status").textContent =
+    "Please verify your review before sharing.";
 
 }
 
-/* ==================================
-   COPY AND OPEN GOOGLE
-================================== */
+async function copyReview() {
 
-async function copyAndOpenGoogle() {
-
-  const reviewElement =
-    document.getElementById("reviewText");
-
-  const review =
-    reviewElement.innerText.trim();
-
-  if (
-    !review ||
-    review === "Select an experience to generate your review."
-  ) {
-
-    alert("Please generate a review first.");
+  if (!currentReview) {
+    alert("Please prepare your review first.");
     return;
-
   }
 
   try {
 
-    await navigator.clipboard.writeText(review);
+    await navigator.clipboard.writeText(currentReview);
 
-    document.getElementById("copyStatus").textContent =
-      "Review copied! Opening Google Review...";
-
-    window.location.href = GOOGLE_REVIEW_URL;
+    document.getElementById("status").textContent =
+      "Review copied successfully!";
 
   } catch (error) {
 
     const temp = document.createElement("textarea");
 
-    temp.value = review;
-
+    temp.value = currentReview;
     document.body.appendChild(temp);
 
     temp.select();
+    document.execCommand("copy");
 
-    const copied = document.execCommand("copy");
+    temp.remove();
 
-    document.body.removeChild(temp);
-
-    if (copied) {
-
-      document.getElementById("copyStatus").textContent =
-        "Review copied! Opening Google Review...";
-
-      window.location.href = GOOGLE_REVIEW_URL;
-
-    } else {
-
-      document.getElementById("copyStatus").textContent =
-        "Please copy your review manually.";
-
-    }
+    document.getElementById("status").textContent =
+      "Review copied successfully!";
 
   }
+
+}
+
+function openGoogleReview() {
+
+  window.open(GOOGLE_REVIEW_URL, "_blank");
 
 }
 
